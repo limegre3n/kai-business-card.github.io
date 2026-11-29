@@ -198,6 +198,11 @@ No client access.
 - Guests + gallery viewers: **Anonymous Auth** (`signInAnonymously` on first load).
 - Admin: email+password user with custom claim `{ admin: true }`, set once via
   `scripts/set-admin.js` (documented in README; run against emulator or prod with SA key).
+- Owner (PRD ADMIN-012): the business's admin login carries `{ admin: true, owner: true }`
+  (`scripts/set-admin.js <email> --owner`; the Event Kit's `admins` step sets it on the
+  brief's owner login, never the client). Rules `isOwner()`: only an owner may change
+  `config/event.startAt` / `endAt`; the admin page shows the Camera window card only when
+  `getIdTokenResult().claims.owner === true`. `--no-owner` removes it.
 - Gallery: callable `verifyGalleryPin` sets `{ gallery: true }` claim on the caller's
   anonymous user; client must `getIdToken(true)` after success.
 

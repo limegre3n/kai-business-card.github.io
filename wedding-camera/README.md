@@ -16,7 +16,7 @@ Everything runs offline on the Firebase Emulator Suite (`demo-wedding` project):
 npm install && (cd functions && npm install)
 npm run emulators                 # auth 9099, firestore 8080, storage 9199, functions 5001
 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node scripts/seed.js     # test fixture
-FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 node scripts/set-admin.js admin@test.dev testpass123
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 node scripts/set-admin.js admin@test.dev testpass123 --owner
 npx vite app                      # dev server on 5173
 ```
 
@@ -57,10 +57,12 @@ Each event runs in its own Firebase project, created from one brief file by the 
    ```
 5. Set the real event config: copy the shapes from `scripts/seed.js` into
    `config/event` and `config/private` via the Firestore console — real couple names,
-   dates, a fresh random `slug`, a real PIN hash
+   dates (later window changes: owner admin → Camera window card), a fresh random `slug`, a real PIN hash
    (`node -e "console.log(require('crypto').createHash('sha256').update('SALT'+'PIN').digest('hex'))"`).
-6. Create the couple's admin login:
+6. Create the couple's admin login, and your own owner login (`--owner`: the only login
+   that can move the camera window, PRD ADMIN-012):
    `GOOGLE_APPLICATION_CREDENTIALS=sa.json GCLOUD_PROJECT=<id> node scripts/set-admin.js couple@example.com <strong-password>`
+   `GOOGLE_APPLICATION_CREDENTIALS=sa.json GCLOUD_PROJECT=<id> node scripts/set-admin.js you@example.com <strong-password> --owner`
 7. Generate the QR code pointing at `https://<site>/e/<slug>/` and print it.
 8. **Test on real phones** — one iPhone (Safari) and one Android (Chrome), per the
    acceptance criteria in `docs/PRD.md` §8. This is mandatory before the wedding.
@@ -72,6 +74,9 @@ Each event runs in its own Firebase project, created from one brief file by the 
 - **Something's wrong:** tap **Pause** in admin (guests see "camera resting";
   their photos queue safely on their phones and send after resume).
 - **Grandma wants more film:** admin → Devices → +10 next to her name.
+- **Camera opens or closes at the wrong time / party runs late:** owner admin → **Camera
+  window** card (*Open now*, *Close now*, or new times + *Save*). Only the owner login sees
+  it; the couple's login asks the owner.
 - **End of night:** remind guests to open the camera link once more before leaving
   so queued photos finish sending.
 - **Day after:** admin → Download ZIP (do this before reviewing — it's the backup).

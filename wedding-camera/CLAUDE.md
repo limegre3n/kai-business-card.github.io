@@ -37,7 +37,7 @@ Shell note: PowerShell sets variables with `$env:NAME="value"`; Command Prompt w
 - Do not loosen `firestore.rules` / `storage.rules` as a quick fix; the window check already fails open on bad config.
 
 ## Testing notes
-- Emulators: `npm run emulators` (project `demo-wedding`; auth 9099, firestore 8080, storage 9199, functions 5001). Seed with `scripts/seed.js`, `scripts/set-admin.js admin@test.dev testpass123`; sample photos via the populate harness in the session scratch files.
+- Emulators: `npm run emulators` (project `demo-wedding`; auth 9099, firestore 8080, storage 9199, functions 5001). Seed with `scripts/seed.js`, `scripts/set-admin.js admin@test.dev testpass123 --owner` (the owner claim is what shows the Camera window card, ADMIN-012); sample photos via the populate harness in the session scratch files.
 - Suites: `node --test tests/unit/`, `node --test tests/rules/` (one known failure: the locked-gallery PIN test when the emulator is seeded released), `node tests/poc/pipeline.mjs`, Playwright `tests/e2e/*.spec.js`.
 - The Storage emulator's rules runtime **wedges after heavy load** (server ZIP builds, long upload runs). Run `tests/e2e/gallery.spec.js` alone on a fresh emulator; the Download-all test is deliberately last.
 - Phones: zoom lens mapping is heuristic; the camera page's `?diag=1` sheet is the way to collect device data.

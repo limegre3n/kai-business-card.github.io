@@ -87,7 +87,7 @@ after the event.
 - **UPLOAD-008**: Guest can keep shooting while earlier photos upload.
 
 ### Admin
-- **ADMIN-001**: Admin routes require the admin account; every admin action denied without it (rules-enforced).
+- **ADMIN-001**: Admin routes require the admin account; every admin action denied without it (rules-enforced). There are two kinds of admin login, both carrying the `admin` claim: the **client** (the couple) and the **owner** (the business running the event), which additionally carries the `owner` claim (CONTRACTS §4). The Event Kit gives the brief's owner login the owner claim and never the client login.
 - **ADMIN-002**: Admin sees all photos (incl. hidden) with nickname + time, newest first, live-updating.
 - **ADMIN-003**: Hide/unhide any photo; hidden photos never appear in the gallery.
 - **ADMIN-004**: Pause/resume all uploads with one toggle, server-enforced within ≤10s.
@@ -103,6 +103,7 @@ after the event.
   code for the **guest camera** link (`/e/{slug}/`) with "Scan to take photos" and
   **never a gallery PIN**. Same controls and keyboard as GALLERY-009.
 - **ADMIN-011**: The couple control the film development from the darkroom: a **“90s date stamp”** switch writes `config/event.dateStamp`, and **“Redevelop all photos”** re-applies every photo's own stock plus the current stamp setting across the whole album, paging through the album with live progress (“Redeveloping… 200 done”) and a completion toast. Originals are never touched; a failure surfaces as a toast and nothing is lost.
+- **ADMIN-012**: The **owner** login (claim `owner`, ADMIN-001) gets a **“Camera window”** card under Pause/Resume; for any other admin it is not rendered and the rules refuse a `startAt`/`endAt` change from them (pause, release, stamp and theme stay theirs). The card shows the state — `Camera open until <date> (<zone>)`, `Opens <date> (<zone>)` or `Closed since <date> (<zone>)`, in the browser's time zone — and two Opens/Closes date-time fields prefilled from `config/event` in that zone. **Open now** sets `startAt` to now (and `endAt` to now + 24 h if it had already passed); **Close now** sets `endAt` to now, asking for confirmation while uploads are live; **Save** writes both times only after checking the camera closes after it opens. A window longer than 36 h gets a non-blocking warning. Controls are disabled while a write is in flight; failures surface as a toast. No audit record (the audit action set is closed).
 
 ### Gallery
 - **GALLERY-001**: Before release, gallery URL shows a "still developing" page.

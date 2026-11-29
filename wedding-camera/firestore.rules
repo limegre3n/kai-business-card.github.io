@@ -10,6 +10,9 @@ service cloud.firestore {
 
     function isSignedIn() { return request.auth != null; }
     function isAdmin() { return isSignedIn() && request.auth.token.get('admin', false) == true; }
+    // ADMIN-012 / CONTRACTS §4: the business (owner) carries `owner: true` on top of
+    // `admin: true`; the couple's login is admin only.
+    function isOwner() { return isAdmin() && request.auth.token.get('owner', false) == true; }
     function hasGallery() { return isSignedIn() && request.auth.token.get('gallery', false) == true; }
     function eventCfg() {
       return get(/databases/$(database)/documents/config/event).data;
@@ -36,7 +39,8 @@ service cloud.firestore {
 
     match /config/event {
       allow read: if isSignedIn();
-      // Admin scope is PRD D13: pause/resume, release, plus display copy/theme.
+      // Admin scope is PRD D13: pause/resume, release, plus display copy/theme;
+      // the camera window (startAt/endAt) is owner-only (ADMIN-012).
       // `slug` (secret link) and `defaultSnaps` (drives the quota granted at device
       // create) stay console-only so a hijacked admin session cannot re-point the
       // event or mint unlimited snaps.
@@ -53,6 +57,9 @@ service cloud.firestore {
         && (!('dateStamp' in request.resource.data) || request.resource.data.dateStamp is bool)
         && request.resource.data.startAt is timestamp
         && request.resource.data.endAt is timestamp
+        // ADMIN-012: only the owner moves the camera window. A hijacked or curious
+        // couple login can still pause/resume, but cannot reopen a closed event.
+        && (!changed().hasAny(['startAt', 'endAt']) || isOwner())
         && request.resource.data.coupleNames is string
         && request.resource.data.coupleNames.size() <= 200
         && request.resource.data.eventDateText is string

@@ -408,7 +408,8 @@ What arrived with the September 2026 update and what to check afterwards:
 - **"Download ZIP" errors:** the IAM grant in Step 5 is missing.
 - **Guest page says "link doesn't look right":** the slug in the URL must exactly match
   `config/event.slug` (case-sensitive), with the trailing slash.
-- **Guests get "camera isn't open yet / closed":** check `startAt`/`endAt` — the console
-  date picker uses *your* computer's time zone.
+- **Guests get "camera isn't open yet / closed":** check `startAt`/`endAt` — sign in to
+  admin with the owner login and use the **Camera window** card (times in your browser's
+  time zone). The console date picker also uses *your* computer's time zone.
 - **Admin page says "Not authorized":** Step 7 was not run for that email, or you signed
   in with a different address.

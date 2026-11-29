@@ -439,15 +439,18 @@ async function stepSeed(ctx) {
 /**
  * Create/confirm one admin. The password is saved to secrets.json BEFORE the user is
  * created (so a crash cannot lose it) and dropped again if the user already existed,
- * because ensureAdmin never changes an existing user's password.
+ * because ensureAdmin never changes an existing user's password. `owner` adds the
+ * owner claim (ADMIN-012: only the business's login can move the camera window).
  * @returns {Promise<string>} uid
  */
-async function ensureOneAdmin(ctx, auth, { key, email, given, displayName }) {
+async function ensureOneAdmin(ctx, auth, { key, email, given, displayName, owner = false }) {
   const known = given || ctx.secrets[key];
   const password = known || generatePassword();
   addSecret(password);
   if (!given) { ctx.secrets[key] = password; saveSecrets(ctx); }
-  const res = await ensureAdmin(auth, { email, password, ...(displayName ? { displayName } : {}) });
+  const res = await ensureAdmin(auth, {
+    email, password, owner, ...(displayName ? { displayName } : {}),
+  });
   if (res.created) {
     if (given) ctx.secrets[key] = given;
     delete ctx.secrets[`${key}Note`];
@@ -459,14 +462,17 @@ async function ensureOneAdmin(ctx, auth, { key, email, given, displayName }) {
   return res.uid;
 }
 
-/** admins: owner + client logins with the admin claim. */
+/**
+ * admins: owner + client logins with the admin claim. The owner login also gets the
+ * owner claim (ADMIN-012: Camera window card); the client login never does.
+ */
 async function stepAdmins(ctx) {
   const { owner, client, clientPassword } = ctx.brief.admins;
   const envOwner = process.env.OWNER_ADMIN_PASSWORD || '';
   addSecret(envOwner);
   if (ctx.dryRun) {
-    detail(`firebase-admin (ADC) → ensure admin ${owner} (password: ${envOwner ? 'OWNER_ADMIN_PASSWORD' : 'generated'})`);
-    if (client) detail(`firebase-admin (ADC) → ensure admin ${client} (password: ${clientPassword ? 'from brief' : 'generated'})`);
+    detail(`firebase-admin (ADC) → ensure admin + owner ${owner} (password: ${envOwner ? 'OWNER_ADMIN_PASSWORD' : 'generated'})`);
+    if (client) detail(`firebase-admin (ADC) → ensure admin ${client}, no owner claim (password: ${clientPassword ? 'from brief' : 'generated'})`);
     return { ownerEmail: owner, clientEmail: client || null };
   }
   const { getAuth } = await import('firebase-admin/auth');
@@ -474,13 +480,13 @@ async function stepAdmins(ctx) {
   const out = { ownerEmail: owner, clientEmail: client || null };
   if (envOwner) {
     // The operator chose this password; do not copy it into files.
-    const res = await ensureAdmin(auth, { email: owner, password: envOwner });
+    const res = await ensureAdmin(auth, { email: owner, password: envOwner, owner: true });
     out.ownerUid = res.uid;
     delete ctx.secrets.ownerPassword;
     ctx.secrets.ownerPasswordNote = res.created ? 'set from OWNER_ADMIN_PASSWORD' : 'user already existed — password unchanged';
     saveSecrets(ctx);
   } else {
-    out.ownerUid = await ensureOneAdmin(ctx, auth, { key: 'ownerPassword', email: owner });
+    out.ownerUid = await ensureOneAdmin(ctx, auth, { key: 'ownerPassword', email: owner, owner: true });
   }
   if (client) {
     out.clientUid = await ensureOneAdmin(ctx, auth, {

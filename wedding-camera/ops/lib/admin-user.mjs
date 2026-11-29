@@ -1,6 +1,8 @@
 /**
- * Admin logins for the couple's /admin page: an Email/Password user carrying the
- * `{ admin: true }` custom claim (checked by firestore.rules isAdmin()).
+ * Admin logins for the /admin page: an Email/Password user carrying the
+ * `{ admin: true }` custom claim (checked by firestore.rules isAdmin()). The business's
+ * own login additionally carries `{ owner: true }` (isOwner(), PRD ADMIN-012): only the
+ * owner can move the camera window.
  */
 import crypto from 'node:crypto';
 
@@ -34,6 +36,20 @@ async function findUser(auth, email) {
 }
 
 /**
+ * The custom claims an admin ends up with (ADMIN-012). Existing claims survive;
+ * `owner` adds the owner claim, `revokeOwner` (and only that) removes it.
+ * @param {object | undefined} existing
+ * @param {{ owner?: boolean, revokeOwner?: boolean }} opts
+ * @returns {object}
+ */
+export function mergeAdminClaims(existing, { owner = false, revokeOwner = false } = {}) {
+  const claims = { ...(existing || {}), admin: true };
+  if (owner) claims.owner = true;
+  else if (revokeOwner) delete claims.owner;
+  return claims;
+}
+
+/**
  * Get-or-create an admin user and make sure it can sign in to /admin.
  *
  * - New user: created with `password` (or a generated one, returned as `password`),
@@ -41,14 +57,18 @@ async function findUser(auth, email) {
  * - Existing user: password untouched unless `resetPassword` is true; emailVerified is
  *   switched on if it was off.
  * - `{ admin: true }` is MERGED into the existing custom claims (e.g. a `gallery`
- *   claim survives).
+ *   claim survives). With `owner: true` the owner claim is merged too (ADMIN-012).
+ *   Without it an existing owner claim is left alone; only `revokeOwner: true` removes it.
  *
  * @param {import('firebase-admin/auth').Auth} auth  Admin SDK Auth instance
- * @param {{ email: string, password?: string, displayName?: string, resetPassword?: boolean }} opts
+ * @param {{ email: string, password?: string, displayName?: string, resetPassword?: boolean,
+ *   owner?: boolean, revokeOwner?: boolean }} opts
  * @returns {Promise<{ uid: string, created: boolean, password?: string }>}
  *   `password` is present only when this call set one (created or reset).
  */
-export async function ensureAdmin(auth, { email, password, displayName, resetPassword = false }) {
+export async function ensureAdmin(auth, {
+  email, password, displayName, resetPassword = false, owner = false, revokeOwner = false,
+}) {
   if (typeof email !== 'string' || !email.includes('@')) throw new Error(`ensureAdmin: invalid email ${JSON.stringify(email)}`);
   let user = await findUser(auth, email);
   let created = false;
@@ -69,7 +89,9 @@ export async function ensureAdmin(auth, { email, password, displayName, resetPas
     }
     if (Object.keys(update).length) user = await auth.updateUser(user.uid, update);
   }
-  const claims = { ...(user.customClaims || {}), admin: true };
+  const claims = mergeAdminClaims(user.customClaims, { owner, revokeOwner });
   await auth.setCustomUserClaims(user.uid, claims);
-  return { uid: user.uid, created, ...(setPassword ? { password: setPassword } : {}) };
+  return {
+    uid: user.uid, created, owner: claims.owner === true, ...(setPassword ? { password: setPassword } : {}),
+  };
 }

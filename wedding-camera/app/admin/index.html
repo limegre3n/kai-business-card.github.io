@@ -68,6 +68,33 @@
           <!-- ADMIN-010: the visible photos on the venue TV, with the camera QR -->
           <button class="btn" type="button" id="live-btn" disabled>Live wall</button>
         </div>
+
+        <!-- ADMIN-012: camera window — owner login only (claim `owner`); the rules
+             refuse startAt/endAt writes from anyone else. Hidden until the claim is seen. -->
+        <section class="card window-card" id="window-card" aria-labelledby="window-title" hidden>
+          <div class="window-head">
+            <h2 class="window-title" id="window-title">Camera window</h2>
+            <span class="pill" id="window-pill">—</span>
+          </div>
+          <p class="window-status" id="window-status" aria-live="polite">—</p>
+          <div class="window-fields">
+            <label class="field" for="window-start">
+              <span class="field-label">Opens <span class="zone-tag" data-window-zone></span></span>
+              <input type="datetime-local" id="window-start" step="60" disabled>
+            </label>
+            <label class="field" for="window-end">
+              <span class="field-label">Closes <span class="zone-tag" data-window-zone></span></span>
+              <input type="datetime-local" id="window-end" step="60" disabled>
+            </label>
+          </div>
+          <p class="fine window-warn" id="window-warn" hidden></p>
+          <p class="error" id="window-error" role="alert" hidden></p>
+          <div class="window-actions">
+            <button class="btn" type="button" id="window-open-btn" disabled>Open now</button>
+            <button class="btn btn-danger" type="button" id="window-close-btn" disabled>Close now</button>
+            <button class="btn btn-primary" type="button" id="window-save-btn" disabled>Save</button>
+          </div>
+        </section>
         <!-- ADMIN-006: the couple's archival copy — untouched originals -->
         <div class="opt-row">
           <label class="opt" for="zip-originals">

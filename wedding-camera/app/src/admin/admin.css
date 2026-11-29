@@ -134,6 +134,25 @@ button { font: inherit; color: inherit; }
   .btn-row #live-btn { grid-column: auto; }
 }
 
+/* ADMIN-012: camera window card (owner login only). One column on a phone, the two
+   time fields side by side from 520px up; the three actions always share a row. */
+.window-card { display: grid; gap: 0.6rem; padding: 0.85rem; }
+.window-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.window-title {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
+}
+.window-status { font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
+.window-fields { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+.window-fields .field input { width: 100%; min-width: 0; font-size: 1rem; }
+.zone-tag { text-transform: none; letter-spacing: 0; font-family: var(--font); }
+.window-warn { color: var(--accent); }
+.window-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.window-actions .btn { padding-left: 0.5rem; padding-right: 0.5rem; }
+@media (min-width: 520px) {
+  .window-fields { grid-template-columns: 1fr 1fr; }
+}
+
 /* ADMIN-006 / ADMIN-011: export option + film-development row.
    Both stay one readable column on a phone and spread out from 520px up. */
 .opt-row { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }

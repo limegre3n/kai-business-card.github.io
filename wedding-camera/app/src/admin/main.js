@@ -1,6 +1,6 @@
 /**
  * Admin app — workstream ④.
- * Implements PRD ADMIN-001..009 against docs/CONTRACTS.md §2 (shapes), §4 (claims), §5.
+ * Implements PRD ADMIN-001..012 against docs/CONTRACTS.md §2 (shapes), §4 (claims), §5.
  *
  * Hard rules honoured here:
  *  - all rendered text via textContent (never innerHTML) — XSS guard, CONTRACTS §9
@@ -12,7 +12,8 @@ import {
   onAuthStateChanged, signInWithEmailAndPassword, signOut,
 } from 'firebase/auth';
 import {
-  collection, doc, increment, onSnapshot, orderBy, query, serverTimestamp, updateDoc, writeBatch,
+  collection, doc, increment, onSnapshot, orderBy, query, serverTimestamp, Timestamp, updateDoc,
+  writeBatch,
 } from 'firebase/firestore';
 import { getDownloadURL, ref as storageRef } from 'firebase/storage';
 import { httpsCallable } from 'firebase/functions';
@@ -191,6 +192,7 @@ function renderControls() {
 
   $('live-btn').disabled = !eventConfig || !eventConfig.slug; // ADMIN-010
   renderStampToggle();                                      // ADMIN-011
+  renderWindow();                                           // ADMIN-012
   if (!eventConfig) {
     pausePill.textContent = 'Uploads —';
     releasePill.textContent = 'Gallery —';
@@ -327,6 +329,196 @@ $('pause-btn').addEventListener('click', async () => {
     renderControls();
   }
 });
+
+/* ── camera window (ADMIN-012) — owner login only ─────────────────── */
+/* The business's login carries the `owner` claim on top of `admin`; the rules
+ * refuse a startAt/endAt change from anyone else. For every other admin the card
+ * stays hidden and none of the listeners below are ever attached. The rules audit
+ * enum is closed, so these writes carry no audit doc (like the date stamp). */
+const HOUR_MS = 60 * 60 * 1000;
+const REOPEN_HOURS = 24;
+const LONG_WINDOW_HOURS = 36;
+const WINDOW_TICK_MS = 30 * 1000;
+const BROWSER_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time';
+const WINDOW_CONTROLS = ['window-start', 'window-end', 'window-open-btn', 'window-close-btn', 'window-save-btn'];
+
+let ownerMode = false;
+let windowWired = false;
+let windowBusy = false;
+let windowDirty = false; // the owner is mid-edit: snapshots must not overwrite the inputs
+let windowTicker = null;
+
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/** Date → `YYYY-MM-DDTHH:MM` in the browser's zone (the datetime-local format). */
+function toLocalInput(d) {
+  if (!d) return '';
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+    + `T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+/** datetime-local value → Date in the browser's zone, or null when blank/invalid. */
+function fromLocalInput(value) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value || '');
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function fmtWindowDate(d) {
+  return d.toLocaleString(undefined, {
+    weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+  });
+}
+
+/** Same comparison the guest gate and the device-create rule make (CONTRACTS §7). */
+function windowPhase(start, end, now = Date.now()) {
+  if (end && now > end.getTime()) return 'closed';
+  if (start && now < start.getTime()) return 'upcoming';
+  return 'open';
+}
+
+function windowBounds() {
+  return { start: toDate(eventConfig?.startAt), end: toDate(eventConfig?.endAt) };
+}
+
+function windowStatusText(start, end) {
+  const phase = windowPhase(start, end);
+  if (phase === 'closed') return `Closed since ${fmtWindowDate(end)} (${BROWSER_ZONE})`;
+  if (phase === 'upcoming') return `Opens ${fmtWindowDate(start)} (${BROWSER_ZONE})`;
+  if (end) return `Camera open until ${fmtWindowDate(end)} (${BROWSER_ZONE})`;
+  return `Camera open (${BROWSER_ZONE})`;
+}
+
+function showWindowError(message) {
+  const node = $('window-error');
+  node.textContent = message || '';
+  node.hidden = !message;
+}
+
+/** Non-blocking: a long window is allowed, it just deserves a second look. */
+function renderWindowWarn() {
+  const start = fromLocalInput($('window-start').value);
+  const end = fromLocalInput($('window-end').value);
+  const hours = start && end ? (end.getTime() - start.getTime()) / HOUR_MS : 0;
+  const node = $('window-warn');
+  node.hidden = hours <= LONG_WINDOW_HOURS;
+  node.textContent = node.hidden ? ''
+    : `Heads up: that is a ${Math.round(hours)}-hour window. New guests can join the whole time.`;
+}
+
+function renderWindow() {
+  const card = $('window-card');
+  card.hidden = !ownerMode;
+  if (!ownerMode) return;
+  const { start, end } = windowBounds();
+  const phase = windowPhase(start, end);
+  $('window-status').textContent = eventConfig ? windowStatusText(start, end) : '—';
+  const pill = $('window-pill');
+  pill.textContent = { open: 'Open', upcoming: 'Not open yet', closed: 'Closed' }[phase];
+  pill.className = `pill ${phase === 'open' ? 'on' : 'warn'}`;
+  if (!eventConfig) pill.textContent = '—';
+  if (!windowDirty && !windowBusy) {
+    $('window-start').value = toLocalInput(start);
+    $('window-end').value = toLocalInput(end);
+  }
+  for (const id of WINDOW_CONTROLS) $(id).disabled = !eventConfig || windowBusy;
+  renderWindowWarn();
+}
+
+/** The one write path for the card. Returns true when Firestore accepted it. */
+async function writeWindow(patch, doneMessage) {
+  if (!ownerMode || windowBusy || !eventConfig) return false;
+  windowBusy = true;
+  showWindowError('');
+  renderWindow();
+  try {
+    await updateDoc(doc(db, 'config', 'event'), patch);
+    windowDirty = false;
+    // Apply locally too so the status line does not lag the snapshot by a beat.
+    eventConfig = { ...eventConfig, ...patch };
+    toast(doneMessage, 'good');
+    return true;
+  } catch (error) {
+    reportError('Could not change the camera window', error);
+    return false;
+  } finally {
+    windowBusy = false;
+    renderWindow();
+  }
+}
+
+/** Open now: startAt = now; an already-past close moves to 24 h from now. */
+async function openWindowNow() {
+  const now = Date.now();
+  const { end } = windowBounds();
+  const patch = { startAt: Timestamp.fromMillis(now) };
+  if (!end || end.getTime() <= now) patch.endAt = Timestamp.fromMillis(now + REOPEN_HOURS * HOUR_MS);
+  await writeWindow(patch, 'Camera open — guests can join now.');
+}
+
+/** Close now: endAt = now, after a confirm while guests can actually shoot. */
+async function closeWindowNow() {
+  const { start, end } = windowBounds();
+  const live = windowPhase(start, end) === 'open' && eventConfig?.paused !== true;
+  if (live) {
+    const ok = await confirmAction({
+      title: 'Close the camera now?',
+      body: 'Guests will see “the camera is closed” and no new phones can join. '
+        + 'Photos already taken still finish uploading.',
+      confirmLabel: 'Close now',
+    });
+    if (!ok) return;
+  }
+  await writeWindow({ endAt: Timestamp.fromMillis(Date.now()) }, 'Camera closed.');
+}
+
+/** Save: both inputs, validated, written as Timestamps — nothing else in the write. */
+async function saveWindow() {
+  const start = fromLocalInput($('window-start').value);
+  const end = fromLocalInput($('window-end').value);
+  if (!start || !end) {
+    showWindowError('Fill in both the opening and the closing time.');
+    return;
+  }
+  if (end.getTime() <= start.getTime()) {
+    showWindowError('The camera has to close after it opens.');
+    return;
+  }
+  await writeWindow({ startAt: Timestamp.fromDate(start), endAt: Timestamp.fromDate(end) },
+    'Camera window saved.');
+}
+
+function onWindowInput() {
+  windowDirty = true;
+  showWindowError('');
+  renderWindowWarn();
+}
+
+/** Attached only once an owner has signed in (never for a client-only admin). */
+function wireWindowCard() {
+  if (windowWired) return;
+  windowWired = true;
+  for (const node of document.querySelectorAll('[data-window-zone]')) node.textContent = `(${BROWSER_ZONE})`;
+  $('window-start').addEventListener('input', onWindowInput);
+  $('window-end').addEventListener('input', onWindowInput);
+  $('window-open-btn').addEventListener('click', openWindowNow);
+  $('window-close-btn').addEventListener('click', closeWindowNow);
+  $('window-save-btn').addEventListener('click', saveWindow);
+}
+
+function setOwnerMode(on) {
+  ownerMode = on === true;
+  windowDirty = false;
+  showWindowError('');
+  if (windowTicker) { clearInterval(windowTicker); windowTicker = null; }
+  if (ownerMode) {
+    wireWindowCard();
+    // Open → closed happens with no config write, so the status line ticks on its own.
+    windowTicker = setInterval(renderWindow, WINDOW_TICK_MS);
+  }
+  renderWindow();
+}
 
 $('release-btn').addEventListener('click', async () => {
   if (!eventConfig || eventConfig.galleryReleased === true) return;
@@ -847,6 +1039,7 @@ let notAuthorized = false;
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     stopSubscriptions();
+    setOwnerMode(false);
     setState(notAuthorized ? 'unauthorized' : 'login');
     return;
   }
@@ -868,6 +1061,7 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   notAuthorized = false;
+  setOwnerMode(claims.owner === true); // ADMIN-012: the Camera window card
   renderControls();
   selectTab('photos');
   setState('main');

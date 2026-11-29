@@ -1,7 +1,7 @@
 /** config/event + config/private — CONTRACTS §2, PRD D13/D19. */
 import { test, before, after, describe } from 'node:test';
 import { assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, Timestamp } from 'firebase/firestore';
 import { makeEnv, seedConfig, eventConfig, uid } from './helpers.mjs';
 
 let env;
@@ -11,6 +11,8 @@ after(async () => { await env.cleanup(); });
 const asGuest = () => env.authenticatedContext(uid('g')).firestore();
 const asGallery = () => env.authenticatedContext(uid('v'), { gallery: true }).firestore();
 const asAdmin = () => env.authenticatedContext(uid('admin'), { admin: true }).firestore();
+/** ADMIN-012: the business's login — admin plus the owner claim. */
+const asOwner = () => env.authenticatedContext(uid('owner'), { admin: true, owner: true }).firestore();
 const anon = () => env.unauthenticatedContext().firestore();
 
 describe('config/event', () => {
@@ -94,6 +96,51 @@ describe('config/event', () => {
     await assertSucceeds(bad({ heroImagePath: 'theme/hero.jpg' }));
     await assertSucceeds(bad({ font: 'rounded' }));
     await assertSucceeds(bad({}));
+  });
+
+  describe('camera window is owner-only (ADMIN-012)', () => {
+    const inHours = (h) => Timestamp.fromMillis(Date.now() + h * 3600000);
+
+    test('owner may move startAt and endAt', async () => {
+      const db = asOwner();
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { endAt: inHours(0) }));
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { startAt: inHours(-2) }));
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'),
+        { startAt: inHours(-1), endAt: inHours(24) }));
+    });
+
+    test('owner is still type-checked', async () => {
+      await assertFails(updateDoc(doc(asOwner(), 'config', 'event'), { endAt: 'tomorrow' }));
+      await assertFails(updateDoc(doc(asOwner(), 'config', 'event'), { slug: 'otherslug99' }));
+    });
+
+    test('admin without the owner claim cannot change startAt or endAt', async () => {
+      const db = asAdmin();
+      await assertFails(updateDoc(doc(db, 'config', 'event'), { startAt: inHours(-3) }));
+      await assertFails(updateDoc(doc(db, 'config', 'event'), { endAt: inHours(48) }));
+      await assertFails(updateDoc(doc(db, 'config', 'event'),
+        { startAt: inHours(-3), endAt: inHours(48) }));
+      // A forged `owner: false` claim is no owner either.
+      const notOwner = env.authenticatedContext(uid('admin'), { admin: true, owner: false }).firestore();
+      await assertFails(updateDoc(doc(notOwner, 'config', 'event'), { endAt: inHours(48) }));
+    });
+
+    test('admin without the owner claim keeps pause, release and theme', async () => {
+      const db = asAdmin();
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { paused: true }));
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { paused: false }));
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { galleryReleased: true }));
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { galleryReleased: false }));
+      await assertSucceeds(updateDoc(doc(db, 'config', 'event'), { theme: eventConfig().theme }));
+    });
+
+    test('guest and gallery viewer cannot move the window', async () => {
+      await assertFails(updateDoc(doc(asGuest(), 'config', 'event'), { endAt: inHours(48) }));
+      await assertFails(updateDoc(doc(asGallery(), 'config', 'event'), { startAt: inHours(-3) }));
+      // An owner claim without admin is not enough.
+      const ownerOnly = env.authenticatedContext(uid('o'), { owner: true }).firestore();
+      await assertFails(updateDoc(doc(ownerOnly, 'config', 'event'), { endAt: inHours(48) }));
+    });
   });
 
   test('nobody may create or delete config/event', async () => {

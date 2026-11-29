@@ -73,7 +73,16 @@ Do this once per computer. Commands work in macOS/Linux terminals and in Windows
    - Give the client their admin password through a separate channel (phone, password
      manager share). The PIN is shared with guests only after the gallery is released.
 6. **Real-phone test** (mandatory, DEPLOYMENT.md Step 8b) on an iPhone and an Android.
-7. **Calendar reminders:** the day before the event (window still right?) and the
+7. **Camera window:** sign in to `/admin/` with the **owner** login — it is the only one
+   with the **Camera window** card (Open now / Close now / new times). `/new-event` makes
+   the brief's owner login an owner automatically; the client login never is.
+   **Events created before this change** (including the live first event,
+   `wedding-disposal-camera`) need the owner promoted once:
+   `GCLOUD_PROJECT=<id> node scripts/set-admin.js <owner-email> --owner`
+   (Application Default Credentials from `gcloud auth application-default login`, or
+   `GOOGLE_APPLICATION_CREDENTIALS=sa.json`). Sign out and back in afterwards so the new
+   claim reaches the browser. Leave the password argument off: an existing user's password is never changed.
+8. **Calendar reminders:** the day before the event (window still right?) and the
    `deleteBy` date printed at the end (retire the project).
 
 Exit codes: `0` ready · `1` failed (fix and `--resume`) · `2` manual action outstanding.
@@ -108,7 +117,7 @@ Every step checks before it creates, so re-running is safe. State lives in
 | `deploy` | `npm run build` with the event's env, then `firebase deploy --force`; on Eventarc/permission propagation errors waits 120 s and retries functions up to 3× | `npx firebase deploy --project <id>` |
 | `iam` | Grants *Service Account Token Creator* to `<number>-compute@developer.gserviceaccount.com` (ZIP signed URLs) | DEPLOYMENT.md Step 5 "Required IAM grant" |
 | `seed` | Writes `config/event`, `config/private` (salted PIN hash), `counters/event` with the Admin SDK | `scripts/setup-event.js` |
-| `admins` | Creates owner + client logins with the `admin` claim; passwords generated (owner: `OWNER_ADMIN_PASSWORD` if set) | `scripts/set-admin.js` |
+| `admins` | Creates owner + client logins with the `admin` claim; the owner login also gets the `owner` claim (Camera window card, PRD ADMIN-012); passwords generated (owner: `OWNER_ADMIN_PASSWORD` if set) | `scripts/set-admin.js` (owner: add `--owner`) |
 | `verify` | Hosting 200, anonymous guest can read `config/event`, `onUploadFinalize` + `verifyGalleryPin` deployed, wrong PIN rejected, guest smoke test **only while the window is open** | DEPLOYMENT.md Step 8 |
 | `kit` | QR codes + `summary.md`, `handover.md`, `env.json`, `secrets.json` | `scripts/make-qr.js` |
 

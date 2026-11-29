@@ -6,7 +6,8 @@
  * Every test restores the caption it wrote, so the seeded album stays pristine.
  *
  * Assumes the shared emulator suite (project demo-wedding) seeded with slug
- * `testslug123` and the admin account admin@test.dev / testpass123.
+ * `testslug123` and the admin account admin@test.dev / testpass123, seeded with
+ * `scripts/set-admin.js … --owner` (the camera-window specs need the owner claim).
  */
 import { test, expect } from '@playwright/test';
 import { firestoreGet, EMULATOR_FIRESTORE, PROJECT_ID } from './helpers.js';
@@ -297,5 +298,183 @@ test.describe('film development controls (ADMIN-011)', () => {
     await expect(page.locator('#stamp-toggle')).toBeEnabled();
 
     await expect.poll(redevelopAudits, { timeout: 30_000 }).toBeGreaterThan(before);
+  });
+});
+
+
+/* ── camera window (ADMIN-012) — owner login only ─────────────────── */
+
+/* admin@test.dev is seeded with `scripts/set-admin.js … --owner`, so it carries
+ * `{admin:true, owner:true}`. Every test puts the seeded window back afterwards:
+ * the guest specs need the camera open. */
+
+/** `config/event` startAt/endAt as stored (ISO strings), for restoring. */
+async function storedWindow() {
+  const doc = await firestoreGet('config/event');
+  return { startAt: doc.fields.startAt.timestampValue, endAt: doc.fields.endAt.timestampValue };
+}
+
+const windowMs = async () => {
+  const w = await storedWindow();
+  return { start: Date.parse(w.startAt), end: Date.parse(w.endAt) };
+};
+
+/** Puts the window back out-of-band (Firestore emulator REST, owner auth). */
+async function restoreWindow({ startAt, endAt }) {
+  const res = await fetch(
+    `${FS_BASE}/config/event?updateMask.fieldPaths=startAt&updateMask.fieldPaths=endAt`,
+    {
+      method: 'PATCH',
+      headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: { startAt: { timestampValue: startAt }, endAt: { timestampValue: endAt } },
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`emulator PATCH config/event window → ${res.status}`);
+}
+
+/**
+ * A couple-style admin: `{admin:true}` and no owner claim, made through the same
+ * ensureAdmin the Event Kit uses (Admin SDK against the auth emulator).
+ */
+async function createClientAdmin() {
+  process.env.FIREBASE_AUTH_EMULATOR_HOST ||= '127.0.0.1:9099';
+  const [{ initializeApp, getApps }, { getAuth }, { ensureAdmin }] = await Promise.all([
+    import('firebase-admin/app'),
+    import('firebase-admin/auth'),
+    import('../../ops/lib/admin-user.mjs'),
+  ]);
+  const app = getApps().find((a) => a.name === 'e2e-window')
+    || initializeApp({ projectId: PROJECT_ID }, 'e2e-window');
+  const email = `client-${Math.random().toString(36).slice(2, 10)}@test.dev`;
+  const password = 'clientpass123';
+  const res = await ensureAdmin(getAuth(app), { email, password });
+  expect(res.owner).toBe(false);
+  return { email, password };
+}
+
+/** `YYYY-MM-DDTHH:MM` in this machine's zone — what the datetime-local inputs hold. */
+function localInput(ms) {
+  const d = new Date(ms);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Opens the guest camera in a fresh browser profile (new anonymous uid). */
+async function openGuest(browser) {
+  const context = await browser.newContext();
+  const guest = await context.newPage();
+  await guest.goto('/e/testslug123/');
+  return { context, guest, app: guest.locator('#app') };
+}
+
+test.describe('camera window (ADMIN-012)', () => {
+  test('owner closes and reopens the camera; the guest page follows', async ({ page, browser }) => {
+    const original = await storedWindow();
+    try {
+      await signInAdmin(page);
+      const card = page.locator('#window-card');
+      await expect(card).toBeVisible();
+      const zone = await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+      const status = page.locator('#window-status');
+      await expect(status).toHaveText(new RegExp(`^Camera open until .+ \\(${escapeRe(zone)}\\)$`));
+      await expect(page.locator('[data-window-zone]').first()).toHaveText(`(${zone})`);
+
+      // Prefilled from the snapshot, in the browser's zone.
+      const before = await windowMs();
+      await expect(page.locator('#window-start')).toHaveValue(localInput(before.start));
+      await expect(page.locator('#window-end')).toHaveValue(localInput(before.end));
+
+      // Close now: a confirm while guests are shooting, then endAt ≤ now.
+      await page.click('#window-close-btn');
+      await expect(page.locator('#modal')).toBeVisible();
+      await page.click('#modal-confirm');
+      await expect.poll(async () => (await windowMs()).end <= Date.now(), { timeout: 20_000 }).toBe(true);
+      await expect(status).toHaveText(new RegExp(`^Closed since .+ \\(${escapeRe(zone)}\\)$`));
+      await expect(page.locator('#window-pill')).toHaveText('Closed');
+
+      const closed = await openGuest(browser);
+      try {
+        await expect(closed.app).toHaveAttribute('data-state', 'ended', { timeout: 30_000 });
+      } finally {
+        await closed.context.close();
+      }
+
+      // Open now: startAt = now and, because the close was in the past, endAt = now + 24 h.
+      const clicked = Date.now();
+      await page.click('#window-open-btn');
+      await expect.poll(async () => {
+        const w = await windowMs();
+        return w.start >= clicked - 5_000 && w.start <= Date.now()
+          && w.end > Date.now() + 23 * 3600_000;
+      }, { timeout: 20_000 }).toBe(true);
+      await expect(status).toHaveText(new RegExp(`^Camera open until .+ \\(${escapeRe(zone)}\\)$`));
+      await expect(page.locator('#window-open-btn')).toBeEnabled();
+
+      const reopened = await openGuest(browser);
+      try {
+        await expect(reopened.app).toHaveAttribute('data-state', 'welcome', { timeout: 30_000 });
+        await reopened.guest.fill('#guest-nickname', 'Window Tester');
+        await reopened.guest.click('.btn--primary');
+        // The device-create rule accepted the join: the phone moves past the welcome card.
+        await expect(reopened.app)
+          .toHaveAttribute('data-state', /viewfinder|permissionDenied|cameraUnavailable/, { timeout: 45_000 });
+      } finally {
+        await reopened.context.close();
+      }
+    } finally {
+      await restoreWindow(original);
+    }
+  });
+
+  test('Save validates the times, warns on a long window and writes both', async ({ page }) => {
+    const original = await storedWindow();
+    try {
+      await signInAdmin(page);
+      await expect(page.locator('#window-card')).toBeVisible();
+      const start = page.locator('#window-start');
+      const end = page.locator('#window-end');
+      const error = page.locator('#window-error');
+
+      // Closes before it opens → a visible message and no write.
+      const base = Date.now() + 2 * 3600_000;
+      await start.fill(localInput(base));
+      await end.fill(localInput(base - 3600_000));
+      await page.click('#window-save-btn');
+      await expect(error).toBeVisible();
+      await expect(error).toHaveText('The camera has to close after it opens.');
+      expect(await storedWindow()).toEqual(original);
+
+      // A 48-hour window is allowed, with a non-blocking heads-up.
+      const opens = Math.floor((Date.now() - 3600_000) / 60_000) * 60_000;
+      const closes = opens + 48 * 3600_000;
+      await start.fill(localInput(opens));
+      await end.fill(localInput(closes));
+      await expect(error).toBeHidden();
+      await expect(page.locator('#window-warn')).toBeVisible();
+      await expect(page.locator('#window-warn')).toContainText('48-hour window');
+      await page.click('#window-save-btn');
+      await expect.poll(windowMs, { timeout: 20_000 }).toEqual({ start: opens, end: closes });
+      await expect(page.locator('.toast').last()).toContainText('Camera window saved');
+      await expect(page.locator('#window-save-btn')).toBeEnabled();
+    } finally {
+      await restoreWindow(original);
+    }
+  });
+
+  test('an admin without the owner claim never sees the card', async ({ page }) => {
+    const client = await createClientAdmin();
+    await page.goto('/admin/');
+    await page.fill('#login-email', client.email);
+    await page.fill('#login-password', client.password);
+    await page.click('#login-submit');
+    await expect(page.locator('#app')).toHaveAttribute('data-state', 'main', { timeout: 30_000 });
+    // Pause/resume is still theirs; the window card is not.
+    await expect(page.locator('#pause-btn')).toBeEnabled({ timeout: 30_000 });
+    await expect(page.locator('#window-card')).toBeHidden();
+    await expect(page.locator('#window-card')).toHaveAttribute('hidden', '');
   });
 });
