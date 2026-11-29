@@ -66,17 +66,17 @@ Then reply to the owner with the same three headings in a few lines, with links 
 files and any Artifacts. No secrets, no personal data of leads in the reply.
 
 ## First assignment (in this order; skip what RUNLOG shows as done)
-1. **Pitch book** (`studio/marketing/pitch-book/`): an HTML deck in the style of the
-   research deck plus a print-ready PDF (Playwright print), brand-neutral until D-001 is
-   approved (placeholder wordmark): the problem, the guest experience, the reveal, the
-   three packages (as currently proposed, marked "proposed"), reliability and the privacy
-   pack, showcase placeholders, a one-page leave-behind. Use real images from `studio/marketing/pitch-book/assets/` when present (each has a consent note in `assets/README.md`); otherwise leave clearly marked placeholders.
-2. **Brand identity decision pack** (`studio/marketing/brand/`): 4–6 name candidates across
+1. **Brand identity decision pack** (`studio/marketing/brand/`): 4–6 name candidates across
    the directions in the research deck (disposable ritual, darkroom craft, keepsake, local,
    abstract) and new ones; for each: rationale, how it sounds when an MC says "scan the …
    card on your table", logo direction, palette, type, voice, a sample QR table-card mock
    (HTML), the manual checks for the owner (domain .sg/.com, Instagram handle, IPOS trademark
    search) with their costs. Raise **D-001** with your recommendation. Register nothing.
+2. **Pitch book** (`studio/marketing/pitch-book/`): an HTML deck in the style of the
+   research deck plus a print-ready PDF (Playwright print), brand-neutral until D-001 is
+   approved (placeholder wordmark): the problem, the guest experience, the reveal, the
+   three packages (as currently proposed, marked "proposed"), reliability and the privacy
+   pack, showcase placeholders, a one-page leave-behind. Use real images from `studio/marketing/pitch-book/assets/` when present (each has a consent note in `assets/README.md`); otherwise leave clearly marked placeholders.
 3. **Channel strategy, chronological** (`studio/marketing/channels/PLAN.md`): month by month
    for 12 months, which channels to open when (owned site and booking form, partnerships
    with planners/photographers/booth vendors, directories, short-form content, fairs,
