@@ -145,8 +145,13 @@ export function run(cmd, args = [], opts = {}) {
   }
   logLine(`$ ${command}`);
   return new Promise((resolvePromise, reject) => {
-    const argv = resolved.shell ? resolved.argv.map(quoteForCmd) : resolved.argv;
-    const file = resolved.shell ? quoteForCmd(resolved.file) : resolved.file;
+    // With `shell: true` Node 24 deprecates passing an args array (DEP0190): the
+    // arguments would only be concatenated, so quote them ourselves and hand cmd.exe
+    // one command line. Without a shell the array goes through untouched.
+    const argv = resolved.shell ? [] : resolved.argv;
+    const file = resolved.shell
+      ? [quoteForCmd(resolved.file), ...resolved.argv.map(quoteForCmd)].join(' ')
+      : resolved.file;
     let child;
     try {
       child = spawn(file, argv, {

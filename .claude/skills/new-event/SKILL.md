@@ -8,8 +8,8 @@ description: "Create, deploy and hand over a new client event project (Event Kit
 You are provisioning a wedding disposable-camera event in its **own** Firebase project,
 from one brief file, with `ops/new-event.mjs`. Human runbook: `docs/OPERATIONS.md`
 (read its step table and failure playbook if anything goes wrong). Work inside the
-`wedding-camera/` folder. Commands must work in Windows Command Prompt: no bash-isms,
-use `set VAR=value` for variables there.
+`wedding-camera/` folder. Commands must work in Windows PowerShell and Command Prompt: no bash-isms;
+variables are `$env:VAR="value"` in PowerShell and `set VAR=value` in Command Prompt.
 
 ## Golden rules
 

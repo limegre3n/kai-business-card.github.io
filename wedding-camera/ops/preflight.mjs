@@ -128,8 +128,9 @@ async function main() {
   const rows = await preflight();
   printTable(rows);
   if (process.platform === 'win32') {
-    console.log('Windows: run these commands in Command Prompt. To set a variable for one window use');
-    console.log('  set OWNER_ADMIN_PASSWORD=value      (not PowerShell\'s $env:VAR="value")\n');
+    console.log('Windows: PowerShell and Command Prompt both work. To set a variable for one window use');
+    console.log('  PowerShell:      $env:OWNER_ADMIN_PASSWORD="value"');
+    console.log('  Command Prompt:  set OWNER_ADMIN_PASSWORD=value\n');
   }
   const failed = rows.filter((r) => r.status === 'FAIL');
   if (failed.length) {

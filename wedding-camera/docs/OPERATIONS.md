@@ -13,11 +13,11 @@ so events never share data, logins or costs, and retiring one deletes everything
 ## 1. One-time setup on your PC
 
 Do this once per computer. Commands work in macOS/Linux terminals and in Windows
-**Command Prompt** (on Windows set variables with `set VAR=value`, not PowerShell's `$env:`).
+**PowerShell or Command Prompt** (set a variable with `$env:VAR="value"` in PowerShell, `set VAR=value` in Command Prompt).
 
 1. **Node.js 20+** — nodejs.org → LTS installer. Check: `node --version`.
 2. **Google Cloud SDK** (`gcloud`) — https://cloud.google.com/sdk/docs/install. On Windows
-   use the installer and tick "Run gcloud init" off; reopen Command Prompt afterwards.
+   use the installer and tick "Run gcloud init" off; open a new terminal window afterwards so `gcloud` is on the PATH.
 3. **Sign in three times** (the same Google account that owns the billing account):
    ```
    gcloud auth login
@@ -182,3 +182,21 @@ does not stop spending). Retiring on time keeps storage costs at zero.
    then the project (recoverable for 30 days with `gcloud projects undelete`, but the data
    is already gone). It writes `events/<id>/retired.json`.
 3. Delete `events/<id>/` once you no longer need the kit.
+
+## Where the code lives
+
+- GitHub `limegre3n/limegre3n.github.io`, folder `wedding-camera/`, branch `claude/wedding-camera-discovery-nw1ze1`.
+- Owner's PC: `C:\Users\xia0k\limegre3n.github.io\wedding-camera`. Always `cd wedding-camera` first; the repo root has no `package.json`.
+- Per-event files are written to `events/<id>/` and are git-ignored; keep that folder backed up like any other secret (it holds the PIN and admin passwords).
+
+## Known warnings and what to do
+
+| You see | Meaning | Action |
+|---|---|---|
+| `npm install` ends with "N vulnerabilities (… high, … critical)" | Advisories in developer tooling (deploy tool, build tool, test runner), not in the app guests load | Ignore. Never run `npm audit fix --force`; a newer deploy tool broke the local emulator in testing. Tooling is upgraded deliberately, with the test suite. |
+| `EBADENGINE … required node 22, current v24` | `functions/` declares Node 22 because Google runs it on 22 | Ignore; local Node 24 is fine |
+| `gcloud : The term 'gcloud' is not recognized` | Google Cloud SDK not installed, or the terminal was opened before installing it | Install the SDK, open a new terminal window, re-run |
+| `Already logged in as …` from `npx firebase login` | Firebase CLI is signed in | Nothing to do |
+| `DEP0040 punycode` / other Node deprecation warnings | Old dependencies inside the tooling | Ignore |
+| Preflight `FAIL Billing account` | `gcloud` not signed in, or more than one billing account | Sign in; if several accounts, put the right one in `ops/defaults.json` |
+
