@@ -42,9 +42,25 @@ if (!usingEmulator && !process.env.GOOGLE_APPLICATION_CREDENTIALS && !process.en
   process.exit(1);
 }
 
-initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'demo-wedding' });
-const result = await ensureAdmin(getAuth(), args);
-console.log('Admin claim set for %s (uid %s, %s)%s', args.email, result.uid,
-  result.created ? 'new user' : 'existing user', result.owner ? ' — owner' : '');
-if (result.created && !args.password) console.log('Generated password (shown once): %s', result.password);
-process.exit(0);
+const projectId = process.env.GCLOUD_PROJECT || 'demo-wedding';
+// Personal (ADC) credentials must name a quota project or Identity Toolkit answers 403.
+if (!usingEmulator && !process.env.GOOGLE_CLOUD_QUOTA_PROJECT) process.env.GOOGLE_CLOUD_QUOTA_PROJECT = projectId;
+initializeApp({ projectId });
+try {
+  const result = await ensureAdmin(getAuth(), args);
+  console.log('Admin claim set for %s (uid %s, %s)%s', args.email, result.uid,
+    result.created ? 'new user' : 'existing user', result.owner ? ' — owner' : '');
+  if (result.created && !args.password) console.log('Generated password (shown once): %s', result.password);
+  process.exit(0);
+} catch (err) {
+  // Print a short diagnosis, never the raw error (its request dump includes a bearer token).
+  const text = String(err?.cause?.response?.text || err?.message || err);
+  let hint = '';
+  if (/quota project/i.test(text)) hint = 'Run: gcloud auth application-default set-quota-project ' + projectId;
+  else if (/SERVICE_DISABLED|accessNotConfigured/i.test(text)) hint = 'Enable the Identity Toolkit API on the project (Firebase console → Authentication → Get started).';
+  else if (/PERMISSION_DENIED|403/.test(text)) hint = 'The signed-in Google account needs Owner or Firebase Admin on ' + projectId + '.';
+  else if (/Could not load the default credentials|invalid_grant/i.test(text)) hint = 'Run: gcloud auth application-default login';
+  console.error('set-admin failed for %s on %s: %s', args.email, projectId, String(err?.code || 'error'));
+  if (hint) console.error('  → ' + hint);
+  process.exit(1);
+}

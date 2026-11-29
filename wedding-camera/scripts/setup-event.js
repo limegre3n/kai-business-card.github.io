@@ -49,6 +49,8 @@ if (!projectId) {
   process.exit(1);
 }
 
+// Personal (ADC) credentials must name a quota project or Google APIs answer 403.
+if (!isEmulator && !process.env.GOOGLE_CLOUD_QUOTA_PROJECT) process.env.GOOGLE_CLOUD_QUOTA_PROJECT = projectId;
 initializeApp({ projectId });
 const db = getFirestore();
 

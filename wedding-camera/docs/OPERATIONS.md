@@ -207,5 +207,6 @@ does not stop spending). Retiring on time keeps storage costs at zero.
 | `gcloud : The term 'gcloud' is not recognized` | Google Cloud SDK not installed, or the terminal was opened before installing it | Install the SDK, open a new terminal window, re-run |
 | `Already logged in as …` from `npx firebase login` | Firebase CLI is signed in | Nothing to do |
 | `DEP0040 punycode` / other Node deprecation warnings | Old dependencies inside the tooling | Ignore |
+| `identitytoolkit.googleapis.com API requires a quota project` (403) | Personal sign-in credentials need a project to count API calls against | Fixed in the scripts (they set it to the target project). If it still appears, run `gcloud auth application-default set-quota-project <project-id>` once. |
 | Preflight `FAIL Billing account` | `gcloud` not signed in, or more than one billing account | Sign in; if several accounts, put the right one in `ops/defaults.json` |
 
