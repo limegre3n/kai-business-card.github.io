@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>Brand Name Decision Pack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wdth,wght@112,800&family=Instrument+Serif&family=Instrument+Sans:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&family=Karla:wght@400;500&family=DM+Serif+Display&family=DM+Sans:wght@400;500&family=Fredoka:wght@600&family=Nunito:wght@400;600&family=Sora:wght@700&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: a decision memo. Summary and comparison first, then one section per name with its table card beside it.
+   Page tokens are the research deck's; each table card carries its own candidate palette as a self-contained object. */
+:root{
+  --paper:#f4f5f1; --card:#ffffff; --ink:#161b1a; --ink-2:#545b59; --ink-3:#7d8582; --rule:#d9dcd6; --rule-2:#e9ebe6;
+  --accent:#0f6e66; --accent-ink:#ffffff; --accent-soft:#dcecea; --amber:#b8761e; --amber-soft:#f4e6d0;
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#141817;--card:#1b201e;--ink:#eceeea;--ink-2:#a9b0ac;--ink-3:#7f8884;--rule:#2b322f;--rule-2:#232927;--accent:#3fb3a8;--accent-ink:#0f1a18;--accent-soft:#1d3a37;--amber:#e0a052;--amber-soft:#3a2d1a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#141817;--card:#1b201e;--ink:#eceeea;--ink-2:#a9b0ac;--ink-3:#7f8884;--rule:#2b322f;--rule-2:#232927;--accent:#3fb3a8;--accent-ink:#0f1a18;--accent-soft:#1d3a37;--amber:#e0a052;--amber-soft:#3a2d1a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+h3{font-size:1.25rem}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kicker,.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker{color:var(--accent)}
+.lede{font-size:1.08rem;color:var(--ink-2)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.dim{color:var(--ink-3);font-size:.88rem}
+.badge{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.badge.rec{border-color:var(--accent);color:var(--accent)}
+.badge.fb{border-color:var(--amber);color:var(--amber)}
+.ask{border:1px solid var(--accent);border-radius:10px;padding:18px 20px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.ask ul{margin:0;padding-left:1.1em}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-2)}
+th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cand{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--rule);padding-top:32px}
+@media (max-width:820px){.cand{grid-template-columns:1fr}}
+.cand-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cand-card{min-width:0;display:flex;flex-direction:column;gap:8px;align-items:center}
+.cap{font-size:.76rem;color:var(--ink-3);text-align:center;max-width:36ch}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 16px;margin:4px 0 0;font-size:.92rem}
+.kv dt{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.kv dd{margin:0;min-width:0}
+@media (max-width:520px){.kv{grid-template-columns:1fr;gap:2px 0}.kv dd{margin-bottom:8px}}
+q{font-family:var(--font-display);font-size:1.08rem}
+.sws{display:flex;flex-wrap:wrap;gap:6px 14px}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:.84rem}
+.sw i{width:16px;height:16px;border-radius:4px;border:1px solid var(--rule);display:block}
+.sw code{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-3)}
+.voice{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.voice b{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin-right:8px}
+
+/* table card: fixed look per candidate, colours come from the card's own variables */
+.tcard{margin:0;width:min(100%,300px);aspect-ratio:105/148;background:var(--cb);color:var(--cf);border-radius:6px;padding:22px 20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:0 1px 0 var(--rule),0 12px 28px -18px rgba(0,0,0,.45);font-family:var(--font-body)}
+.tc-wm{font-family:var(--cfont);font-weight:var(--cfw);letter-spacing:var(--cls);text-transform:var(--ctt);font-style:var(--cfs);font-size:1.5rem;line-height:1;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--cf)}
+.m-frames{display:flex;gap:3px}
+.m-frames i{width:11px;height:8px;border:1.2px solid var(--cf);border-radius:1px;display:block;opacity:.5}
+.m-frames i.x{background:var(--ca);border-color:var(--ca);opacity:1}
+.m-dot{width:9px;height:9px;border-radius:50%;background:var(--ca);box-shadow:0 0 10px 2px var(--ca)}
+.tc-head{font-family:var(--cfont);font-weight:var(--cfw);font-style:var(--cfs);letter-spacing:var(--cls);font-size:1.18rem;line-height:1.15;color:var(--ca)}
+.qr{width:42%;background:#fff;padding:5px;border-radius:4px}
+.tc-steps{list-style:none;margin:0;padding:0;font-size:.68rem;line-height:1.5;opacity:.9}
+.tc-foot{width:100%;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ca2);padding-top:7px;color:var(--cf)}
+.src{font-size:.84rem;color:var(--ink-2);padding-left:1.1em;margin:0;display:grid;gap:4px}
+.src li{overflow-wrap:anywhere}
+@media print{.cand{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="stack">
+  <div class="kicker">Decision D-001 · brand name · 29 Nov 2026</div>
+  <h1>Six names for the guest camera, and the one to pick</h1>
+  <p class="lede">The name is still open. This pack puts six candidates side by side, each with how it sounds from the MC, a look, a table card and what a first search turned up. Nothing has been registered or reserved.</p>
+  <div class="ask">
+    <h3>What I recommend</h3>
+    <p><b>Ten Frames</b>, with <b>Guest Roll</b> as the fallback if the trade mark search or the Instagram handle fails.</p>
+    <ul>
+      <li>It is the only name that explains the product when the MC says it.</li>
+      <li>No photo or event business was found using it, and tenframes.sg is not registered.</li>
+      <li>Its weak point is search: the words alone bring up school maths pages, and tenframes.com is taken. The .sg address and the handle have to do the work.</li>
+    </ul>
+    <p class="dim">To decide: set D-001 to Approved in <span style="font-family:var(--font-mono)">studio/DECISIONS.md</span> and write the chosen name in the owner note. Approving the name costs nothing. Registering anything is a separate step that needs your go-ahead; costs are below.</p>
+  </div>
+</header>
+
+<section class="stack">
+  <h2>Side by side</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Name</th><th>Direction</th><th>.sg address</th><th>.com address</th><th>First search</th></tr></thead>
+    <tbody><tr><td><a href="#ten-frames">Ten Frames</a> <span class="badge rec">Recommended</span></td><td>The disposable ritual</td><td>Not registered</td><td>Taken since 2011</td><td>Clear of rivals, crowded in search</td></tr><tr><td><a href="#guest-roll">Guest Roll</a> <span class="badge fb">Fallback</span></td><td>Plain description (new direction)</td><td>Not registered</td><td>Taken since 2017, looks parked</td><td>Clear-ish</td></tr><tr><td><a href="#kept-frames">Kept Frames</a></td><td>Keepsake</td><td>Not registered</td><td>Not registered</td><td>Clear, both domains free</td></tr><tr><td><a href="#safelight">Safelight</a></td><td>Film and darkroom craft</td><td>Not registered</td><td>Taken since 2003</td><td>Crowded</td></tr><tr><td><a href="#kaki-cam">Kaki Cam</a></td><td>Singapore-local</td><td>Not registered</td><td>Not registered</td><td>Clear, both domains free</td></tr><tr><td><a href="#filmwind">Filmwind</a></td><td>Abstract</td><td>Not registered</td><td>Held, appears to be lapsing</td><td>Clear</td></tr></tbody>
+  </table></div>
+  <p class="dim">Address status from registry look-ups on 29 Nov 2026. It can change any day. The trade mark register, the business-name register and Instagram were not checked; those are your manual checks below.</p>
+</section>
+
+<section class="cand" id="ten-frames">
+  <div class="cand-text">
+    <div class="eyebrow"><span>The disposable ritual</span><span class="badge rec">Recommended</span></div>
+    <h2>Ten Frames</h2>
+    <p>The name is the rule of the game. A guest who hears it already knows what they get, and the limit is the thing people talk about afterwards. It was the working title, so the research deck, the counter on the camera (07/10) and the taglines already fit.</p>
+    <dl class="kv">
+      <dt>Said by the MC</dt><dd><q>Scan the Ten Frames card on your table. You get ten photos, no retakes.</q><br><span class="dim">Two plain words, easy to hear in a ballroom, and the line explains itself.</span></dd>
+      <dt>Logo direction</dt><dd>The words set wide in capitals, with a row of ten small frames under them, some filled. The row can count down on cards, the wall and the gallery.</dd>
+      <dt>Type</dt><dd>Archivo, wide and heavy, for the name. Public Sans for reading text.</dd>
+      <dt>Palette</dt><dd class="sws"><span class="sw"><i style="background:#1b1a17"></i>Ink<code>#1b1a17</code></span><span class="sw"><i style="background:#f6efe0"></i>Cream card<code>#f6efe0</code></span><span class="sw"><i style="background:#e4572e"></i>Date-stamp orange<code>#e4572e</code></span><span class="sw"><i style="background:#1f6f5b"></i>Bottle green<code>#1f6f5b</code></span></dd>
+      <dt>Voice</dt><dd><ul class="voice"><li><b>Table card</b>You get ten. Make them count.</li><li><b>MC</b>Ten frames each. We develop them tonight.</li><li><b>Gallery message</b>Your film is back from the lab.</li></ul></dd>
+      <dt>What we found</dt><dd>.sg: Not registered. .com: Taken since 2011. No photo or event business found with this name. A plain web search for the words shows only primary-school maths pages (a &quot;ten frame&quot; is a counting grid).</dd>
+      <dt>Weak point</dt><dd>People who search the name alone will not find us; they need &quot;Ten Frames wedding&quot; or the Instagram handle. The camera can be set to another number of frames, so a client who asks for five or twenty needs a line of explanation.</dd>
+    </dl>
+  </div>
+  <div class="cand-card"><figure class="tcard" style="--cb:#f6efe0;--cf:#1b1a17;--ca:#e4572e;--ca2:#1f6f5b;--cfont:'Archivo',sans-serif;--cfw:800;--cls:.04em;--ctt:uppercase;--cfs:normal">
+  <div class="tc-wm">Ten Frames<span class="m-frames"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="tc-head">You get ten.<br>Make them count.</div>
+  <svg class="qr" data-seed="ten-frames" viewBox="0 0 25 25" role="img" aria-label="Sample QR pattern, does not scan"></svg>
+  <ol class="tc-steps"><li>Scan with your phone camera</li><li>Type a nickname</li><li>Ten photos. No preview, no retakes.</li></ol>
+  <div class="tc-foot"><span>Alex &amp; Sam</span><span>12 · 12 · 2026</span></div>
+</figure><p class="cap">Table card mock, A6. Sample names and a sample code that does not scan. Direction only, not a finished logo.</p></div>
+</section>
+<section class="cand" id="guest-roll">
+  <div class="cand-text">
+    <div class="eyebrow"><span>Plain description (new direction)</span><span class="badge fb">Fallback</span></div>
+    <h2>Guest Roll</h2>
+    <p>It says whose photos these are and what they come as: the guests&#x27; roll of film. It suits a wedding and a company dinner equally, and it does not depend on the number ten.</p>
+    <dl class="kv">
+      <dt>Said by the MC</dt><dd><q>Scan the Guest Roll card on your table and add your photos to the roll.</q><br><span class="dim">Clear and warm. &quot;Roll&quot; can be misheard as &quot;role&quot; or a bread roll, so the card has to carry the camera picture.</span></dd>
+      <dt>Logo direction</dt><dd>A serif wordmark with a small film-canister tab between the two words. Feels like wedding stationery, not like an app.</dd>
+      <dt>Type</dt><dd>Instrument Serif for the name. Instrument Sans for reading text.</dd>
+      <dt>Palette</dt><dd class="sws"><span class="sw"><i style="background:#1d1f1c"></i>Ink<code>#1d1f1c</code></span><span class="sw"><i style="background:#f7f4ec"></i>Ivory<code>#f7f4ec</code></span><span class="sw"><i style="background:#23402f"></i>Forest<code>#23402f</code></span><span class="sw"><i style="background:#a8823a"></i>Brass<code>#a8823a</code></span></dd>
+      <dt>Voice</dt><dd><ul class="voice"><li><b>Table card</b>Tonight&#x27;s roll is yours to fill.</li><li><b>MC</b>Every table adds to the roll.</li><li><b>Gallery message</b>The guest roll is developed. Come and see.</li></ul></dd>
+      <dt>What we found</dt><dd>.sg: Not registered. .com: Taken since 2017, looks parked. No exact match found. Other &quot;roll&quot; names exist in this niche abroad (OnceRoll, RollEvent).</dd>
+      <dt>Weak point</dt><dd>A descriptive name is harder to protect as a trade mark and easier for a rival to sit beside.</dd>
+    </dl>
+  </div>
+  <div class="cand-card"><figure class="tcard" style="--cb:#f7f4ec;--cf:#1d1f1c;--ca:#23402f;--ca2:#a8823a;--cfont:'Instrument Serif',serif;--cfw:400;--cls:0;--ctt:none;--cfs:normal">
+  <div class="tc-wm">Guest Roll</div>
+  <div class="tc-head">Tonight's roll<br>is yours to fill.</div>
+  <svg class="qr" data-seed="guest-roll" viewBox="0 0 25 25" role="img" aria-label="Sample QR pattern, does not scan"></svg>
+  <ol class="tc-steps"><li>Scan with your phone camera</li><li>Type a nickname</li><li>Ten photos. No preview, no retakes.</li></ol>
+  <div class="tc-foot"><span>Alex &amp; Sam</span><span>12 · 12 · 2026</span></div>
+</figure><p class="cap">Table card mock, A6. Sample names and a sample code that does not scan. Direction only, not a finished logo.</p></div>
+</section>
+<section class="cand" id="kept-frames">
+  <div class="cand-text">
+    <div class="eyebrow"><span>Keepsake</span></div>
+    <h2>Kept Frames</h2>
+    <p>It speaks about what the host is left with: the frames worth keeping. Softer and more romantic than the others, which suits weddings.</p>
+    <dl class="kv">
+      <dt>Said by the MC</dt><dd><q>Scan the Kept Frames card on your table.</q><br><span class="dim">Harder to say. The &quot;pt&quot; then &quot;fr&quot; runs together at speed and can be heard as &quot;Kep Frames&quot;.</span></dd>
+      <dt>Logo direction</dt><dd>A light italic serif with a thin corner bracket, like the photo corners in an album.</dd>
+      <dt>Type</dt><dd>Cormorant Garamond italic for the name. Karla for reading text.</dd>
+      <dt>Palette</dt><dd class="sws"><span class="sw"><i style="background:#2a2024"></i>Ink<code>#2a2024</code></span><span class="sw"><i style="background:#f3e9e4"></i>Blush paper<code>#f3e9e4</code></span><span class="sw"><i style="background:#6b2737"></i>Burgundy<code>#6b2737</code></span><span class="sw"><i style="background:#b08d57"></i>Old gold<code>#b08d57</code></span></dd>
+      <dt>Voice</dt><dd><ul class="voice"><li><b>Table card</b>Take the ones worth keeping.</li><li><b>MC</b>Ten small moments, kept for them.</li><li><b>Gallery message</b>The frames we kept for you are ready.</li></ul></dd>
+      <dt>What we found</dt><dd>.sg: Not registered. .com: Not registered. Nothing found under this name anywhere.</dd>
+      <dt>Weak point</dt><dd>Weakest for corporate events. The name says nothing about a camera, so the tagline must.</dd>
+    </dl>
+  </div>
+  <div class="cand-card"><figure class="tcard" style="--cb:#f3e9e4;--cf:#2a2024;--ca:#6b2737;--ca2:#b08d57;--cfont:'Cormorant Garamond',serif;--cfw:500;--cls:0;--ctt:none;--cfs:italic">
+  <div class="tc-wm">Kept Frames</div>
+  <div class="tc-head">Take the ones<br>worth keeping.</div>
+  <svg class="qr" data-seed="kept-frames" viewBox="0 0 25 25" role="img" aria-label="Sample QR pattern, does not scan"></svg>
+  <ol class="tc-steps"><li>Scan with your phone camera</li><li>Type a nickname</li><li>Ten photos. No preview, no retakes.</li></ol>
+  <div class="tc-foot"><span>Alex &amp; Sam</span><span>12 · 12 · 2026</span></div>
+</figure><p class="cap">Table card mock, A6. Sample names and a sample code that does not scan. Direction only, not a finished logo.</p></div>
+</section>
+<section class="cand" id="safelight">
+  <div class="cand-text">
+    <div class="eyebrow"><span>Film and darkroom craft</span></div>
+    <h2>Safelight</h2>
+    <p>A safelight is the red lamp in a darkroom. The name carries the wait and the craft of developing, and &quot;safe&quot; quietly supports the privacy and no-lost-photo story.</p>
+    <dl class="kv">
+      <dt>Said by the MC</dt><dd><q>Scan the Safelight card on your table.</q><br><span class="dim">One word, easy to say. Sounds the same as a large car-glass brand overseas, and most guests will not know what a safelight is.</span></dd>
+      <dt>Logo direction</dt><dd>A lower-case wordmark with a solid red dot for the lamp. Works well on a dark card in a dim ballroom.</dd>
+      <dt>Type</dt><dd>DM Serif Display for the name. DM Sans for reading text.</dd>
+      <dt>Palette</dt><dd class="sws"><span class="sw"><i style="background:#170c0c"></i>Darkroom<code>#170c0c</code></span><span class="sw"><i style="background:#f5ece6"></i>Paper<code>#f5ece6</code></span><span class="sw"><i style="background:#e2372d"></i>Safelight red<code>#e2372d</code></span><span class="sw"><i style="background:#ffb347"></i>Amber<code>#ffb347</code></span></dd>
+      <dt>Voice</dt><dd><ul class="voice"><li><b>Table card</b>Shoot in the dark. See it in the morning.</li><li><b>MC</b>Your photos are developing.</li><li><b>Gallery message</b>Lights on. Your gallery is ready.</li></ul></dd>
+      <dt>What we found</dt><dd>.sg: Not registered. .com: Taken since 2003. Already used in photography: Safelight Imaging (US print lab and app), Safelight Weddings (wedding photographers, Wales), and two film apps.</dd>
+      <dt>Weak point</dt><dd>The most crowded of the six. A trade mark search is essential before this one.</dd>
+    </dl>
+  </div>
+  <div class="cand-card"><figure class="tcard" style="--cb:#170c0c;--cf:#f5ece6;--ca:#e2372d;--ca2:#ffb347;--cfont:'DM Serif Display',serif;--cfw:400;--cls:0;--ctt:lowercase;--cfs:normal">
+  <div class="tc-wm">Safelight<span class="m-dot"></span></div>
+  <div class="tc-head">Shoot in the dark.<br>See it in the morning.</div>
+  <svg class="qr" data-seed="safelight" viewBox="0 0 25 25" role="img" aria-label="Sample QR pattern, does not scan"></svg>
+  <ol class="tc-steps"><li>Scan with your phone camera</li><li>Type a nickname</li><li>Ten photos. No preview, no retakes.</li></ol>
+  <div class="tc-foot"><span>Alex &amp; Sam</span><span>12 · 12 · 2026</span></div>
+</figure><p class="cap">Table card mock, A6. Sample names and a sample code that does not scan. Direction only, not a finished logo.</p></div>
+</section>
+<section class="cand" id="kaki-cam">
+  <div class="cand-text">
+    <div class="eyebrow"><span>Singapore-local</span></div>
+    <h2>Kaki Cam</h2>
+    <p>&quot;Kaki&quot; is how Singaporeans say buddy. It is friendly, it is ours, and it says camera. Good for birthdays and casual weddings.</p>
+    <dl class="kv">
+      <dt>Said by the MC</dt><dd><q>Scan the Kaki Cam card on your table, take photos with your kakis.</q><br><span class="dim">Fun to say and gets a smile. In a hotel ballroom with overseas guests, or at a bank&#x27;s dinner, it may sound too casual.</span></dd>
+      <dt>Logo direction</dt><dd>Rounded, chunky letters with a small camera-flash spark on the i.</dd>
+      <dt>Type</dt><dd>Fredoka for the name. Nunito for reading text.</dd>
+      <dt>Palette</dt><dd class="sws"><span class="sw"><i style="background:#3d2618"></i>Kopi<code>#3d2618</code></span><span class="sw"><i style="background:#fff8e7"></i>Cream<code>#fff8e7</code></span><span class="sw"><i style="background:#d1495b"></i>Chilli<code>#d1495b</code></span><span class="sw"><i style="background:#5e9a4e"></i>Pandan<code>#5e9a4e</code></span></dd>
+      <dt>Voice</dt><dd><ul class="voice"><li><b>Table card</b>Jio your table. Ten shots each.</li><li><b>MC</b>Your kakis, your camera.</li><li><b>Gallery message</b>Photos are out. Come see lah.</li></ul></dd>
+      <dt>What we found</dt><dd>.sg: Not registered. .com: Not registered. No exact match. Several camera apps have similar-sounding names (Kaka Cam, Kapi Cam, Haki Cam).</dd>
+      <dt>Weak point</dt><dd>Limits the premium price and the corporate segment. Would work better as the name of a later self-serve party tier than of the main brand.</dd>
+    </dl>
+  </div>
+  <div class="cand-card"><figure class="tcard" style="--cb:#fff8e7;--cf:#3d2618;--ca:#d1495b;--ca2:#5e9a4e;--cfont:'Fredoka',sans-serif;--cfw:600;--cls:0;--ctt:none;--cfs:normal">
+  <div class="tc-wm">Kaki Cam</div>
+  <div class="tc-head">Your kakis,<br>your camera.</div>
+  <svg class="qr" data-seed="kaki-cam" viewBox="0 0 25 25" role="img" aria-label="Sample QR pattern, does not scan"></svg>
+  <ol class="tc-steps"><li>Scan with your phone camera</li><li>Type a nickname</li><li>Ten photos. No preview, no retakes.</li></ol>
+  <div class="tc-foot"><span>Alex &amp; Sam</span><span>12 · 12 · 2026</span></div>
+</figure><p class="cap">Table card mock, A6. Sample names and a sample code that does not scan. Direction only, not a finished logo.</p></div>
+</section>
+<section class="cand" id="filmwind">
+  <div class="cand-text">
+    <div class="eyebrow"><span>Abstract</span></div>
+    <h2>Filmwind</h2>
+    <p>A made-up word from winding on the film. Nobody else uses it, so it can be owned outright and would travel outside Singapore.</p>
+    <dl class="kv">
+      <dt>Said by the MC</dt><dd><q>Scan the Filmwind card on your table.</q><br><span class="dim">Says nothing by itself. Guests may hear &quot;film wind&quot; as weather, and it needs spelling out.</span></dd>
+      <dt>Logo direction</dt><dd>A tight modern wordmark where the dot of the i is a small winding wheel.</dd>
+      <dt>Type</dt><dd>Sora for the name. Inter for reading text.</dd>
+      <dt>Palette</dt><dd class="sws"><span class="sw"><i style="background:#10142a"></i>Midnight<code>#10142a</code></span><span class="sw"><i style="background:#eef1fb"></i>Mist<code>#eef1fb</code></span><span class="sw"><i style="background:#2447d6"></i>Cobalt<code>#2447d6</code></span><span class="sw"><i style="background:#ff6b4a"></i>Coral<code>#ff6b4a</code></span></dd>
+      <dt>Voice</dt><dd><ul class="voice"><li><b>Table card</b>Wind on. Ten shots.</li><li><b>MC</b>One night, one roll, every table.</li><li><b>Gallery message</b>Your roll is wound and developed.</li></ul></dd>
+      <dt>What we found</dt><dd>.sg: Not registered. .com: Held, appears to be lapsing. Nothing found under this name.</dd>
+      <dt>Weak point</dt><dd>An empty word needs more marketing to fill with meaning. That is slow for a side business at two to four events a month.</dd>
+    </dl>
+  </div>
+  <div class="cand-card"><figure class="tcard" style="--cb:#eef1fb;--cf:#10142a;--ca:#2447d6;--ca2:#ff6b4a;--cfont:'Sora',sans-serif;--cfw:700;--cls:-.02em;--ctt:lowercase;--cfs:normal">
+  <div class="tc-wm">Filmwind</div>
+  <div class="tc-head">Wind on.<br>Ten shots.</div>
+  <svg class="qr" data-seed="filmwind" viewBox="0 0 25 25" role="img" aria-label="Sample QR pattern, does not scan"></svg>
+  <ol class="tc-steps"><li>Scan with your phone camera</li><li>Type a nickname</li><li>Ten photos. No preview, no retakes.</li></ol>
+  <div class="tc-foot"><span>Alex &amp; Sam</span><span>12 · 12 · 2026</span></div>
+</figure><p class="cap">Table card mock, A6. Sample names and a sample code that does not scan. Direction only, not a finished logo.</p></div>
+</section>
+
+<section class="stack" style="border-top:1px solid var(--rule);padding-top:32px">
+  <h2>Checks only you can do, about 40 minutes</h2>
+  <p>Do these for the name you prefer and for one fallback, before approving.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Check</th><th>Where</th><th>Cost to check</th><th>What to look for</th></tr></thead>
+    <tbody>
+      <tr><td>Trade mark</td><td><a href="https://digitalhub.ipos.gov.sg/FAMN/eservice/IP4SG/MN_TmSimilarMarkSearch">IPOS Digital Hub, similar mark search</a></td><td class="num">Free</td><td>The same or a similar name in class 9 (apps), 41 (photography, events) or 42 (software services).</td></tr>
+      <tr><td>Business name</td><td>ACRA BizFile, entity name search</td><td class="num">Free to search</td><td>An existing Singapore business with the same name.</td></tr>
+      <tr><td>.sg and .com address</td><td>Any registrar's search box</td><td class="num">Free</td><td>Still free on the day. If .com is taken, .sg alone is enough for a Singapore service.</td></tr>
+      <tr><td>Instagram, TikTok</td><td>In each app: edit profile, type the username</td><td class="num">Free</td><td>The plain name, then the name with "sg" or "film" added. The same handle on both.</td></tr>
+      <tr><td>Say it aloud</td><td>Read the MC line to two friends across a room</td><td class="num">Free</td><td>Did they hear it right the first time? Could they spell it to find it later?</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="stack">
+  <h2>What it costs once you choose</h2>
+  <p>Each row is its own decision. I will raise it only after the name is approved.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Step</th><th>One-off, SGD</th><th>Each year after, SGD</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Choose the name, register nothing</td><td class="num">0</td><td class="num">0</td><td>Unblocks the pitch book, landing page, cards and video.</td></tr>
+      <tr><td>.sg address</td><td class="num">18 to 40</td><td class="num">about 40 to 62 (estimate)</td><td>Exabytes listed SGD 18 for the first year; other registrars about SGD 38. Renewal prices were not shown first-hand. You verify with Singpass within 21 days.</td></tr>
+      <tr><td>Instagram and TikTok handles</td><td class="num">0</td><td class="num">0</td><td>Opening accounts needs your approval too.</td></tr>
+      <tr><td>Business name with ACRA (sole proprietorship)</td><td class="num">115</td><td class="num">30</td><td>SGD 15 name application plus SGD 100 for one year. ACRA says a trading name other than your full NRIC name must be registered. Not needed if you already have a registered business to trade under.</td></tr>
+      <tr><td>Trade mark with IPOS, one class</td><td class="num">280</td><td class="num">0</td><td>SGD 280 per class with pre-approved wording, SGD 410 otherwise. About nine months. I would wait until about ten paid events.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>If nothing is decided:</b> the pitch book, landing page, table cards and video stay on a placeholder, no address or handle can be held, and the January wedding fairs and the December to February enquiry season pass without a name to give people.</p>
+</section>
+
+<section class="stack">
+  <h2>Looked at and left out</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Name</th><th>Why not</th></tr></thead>
+    <tbody>
+      <tr><td>Latent</td><td>Several camera apps already use it, including one with the same delayed-develop idea. Fails the MC test.</td></tr>
+      <tr><td>Afterglow</td><td>A photo app had to rename over this name in 2013; a US "Afterglow Booth" trade mark filing exists; afterglow.sg and .com are taken.</td></tr>
+      <tr><td>Roll Call</td><td>Attendance and HR software use it, one listed in Singapore. rollcall.sg was registered on 21 Nov 2026.</td></tr>
+      <tr><td>Reelo</td><td>An established loyalty software company and a video app use it.</td></tr>
+      <tr><td>Wind-On</td><td>Clear in our category, but the hyphen makes it hard to spell and it sounds like weather.</td></tr>
+      <tr><td>Second Look</td><td>No conflict found, but a common phrase with no hint of a camera.</td></tr>
+      <tr><td>Develop Later</td><td>Rival apps use the phrase as a description, so it could not be owned.</td></tr>
+      <tr><td>Table Roll</td><td>Nothing found, but it reads as bread on a table. The .com is held by a reseller.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="stack">
+  <h2>Sources</h2>
+  <p class="dim">All accessed 29 Nov 2026. Web search ran from outside Singapore, so a Singapore-only business could have been missed. Full notes in <span style="font-family:var(--font-mono)">studio/decisions/D-001.md</span>.</p>
+  <ul class="src">
+    <li>Address status: registry look-ups at rdap.verisign.com (.com) and rdap.sgnic.sg (.sg).</li>
+    <li>IPOS fees: https://www.ipos.gov.sg/about-ip/trade-marks/managing-trade-marks/forms-fees · time to register: https://www.ipos.gov.sg/about-ip/trade-marks/how-to-register/</li>
+    <li>ACRA fees: https://www.acra.gov.sg/manage/sole-proprietorship-partnerships/service-transaction-fees · trading names: https://www.acra.gov.sg/legislation/legislative-reform/business-names-registration-act/business-names-registration-act--frequently-asked-questions</li>
+    <li>.sg rules: https://www.sgnic.sg/faq/verifiedid@sg · prices: https://www.exabytes.sg/domains and third-party tables at https://www.qoxy.com/compare-pricing/ and https://www.whtop.com/plans/vodien.com/41952</li>
+    <li>Afterglow rename: https://appadvice.com/appnn/2013/03/popular-photo-editing-app-afterglow-becomes-afterlight-in-new-major-update · filing: https://trademark.justia.com/979/28/afterglow-97928507.html</li>
+    <li>Name directions: studio/marketing/research/gtm-deck.html, slide 16.</li>
+  </ul>
+</section>
+
+</div>
+<script>
+// Draws a QR-looking sample pattern. It is decoration for the mock and does not scan.
+document.querySelectorAll('svg.qr').forEach(function(svg){
+  var seed=0,s=svg.getAttribute('data-seed');for(var i=0;i<s.length;i++)seed=(seed*31+s.charCodeAt(i))>>>0;
+  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+  var N=25,ns='http://www.w3.org/2000/svg';
+  function r(x,y,w,h,f){var e=document.createElementNS(ns,'rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('fill',f);svg.appendChild(e)}
+  function finder(x,y){r(x,y,7,7,'#111');r(x+1,y+1,5,5,'#fff');r(x+2,y+2,3,3,'#111')}
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){var inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);if(!inF&&rnd()<.47)r(x,y,1,1,'#111')}
+  finder(0,0);finder(N-7,0);finder(0,N-7);
+});
+</script>
+</body>
+</html>
