@@ -17,3 +17,7 @@ test-results/
 playwright-report/
 wedding-qr.png
 wedding-qr.svg
+# Event Kit: per-event working files (secrets, kits) and per-PC defaults
+events/*
+!events/README.md
+ops/defaults.json

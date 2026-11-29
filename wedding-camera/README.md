@@ -35,6 +35,12 @@ npm run test:e2e                  # Playwright browser tests (fake camera)
 # restart the emulators and run tests/e2e/gallery.spec.js on its own first.
 ```
 
+## Running events
+
+Each event runs in its own Firebase project, created from one brief file by the Event Kit:
+`npm run preflight` once per PC, then `npm run new-event -- --brief events/<id>/brief.json`
+(update: `npm run update-event`, shutdown: `npm run retire-event`). Runbook: [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
+
 ## Production setup (one-time, ~30 minutes)
 
 1. Create a Firebase project (console.firebase.google.com) on the **Blaze** plan

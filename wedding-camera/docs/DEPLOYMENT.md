@@ -4,6 +4,10 @@ Follow these steps in order on your own computer (Mac/Windows/Linux). Time: ~60 
 You need: a Google account, and Node.js 20+ installed (nodejs.org → "LTS" installer).
 Every console instruction below names the exact menu, button, and dialog you will see.
 
+> **Automated alternative:** the Event Kit performs every step of this guide for a new
+> event from one brief file (`npm run new-event`) — see [`OPERATIONS.md`](OPERATIONS.md).
+> This guide stays the reference for what each step does and for doing one by hand.
+
 > Order matters: do Step 2 (billing) before Step 3 — new Firebase projects need the
 > Blaze plan before Storage can be enabled.
 
