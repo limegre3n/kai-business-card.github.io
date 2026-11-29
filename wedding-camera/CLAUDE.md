@@ -3,7 +3,13 @@
 Read this first. It records how this project is run so a fresh session does not re-derive it.
 
 ## What this is
-A guest "QR disposable camera" web app for events (weddings first). Guests scan a QR, shoot ten frames in the browser with no preview, photos queue offline and upload; the server develops a film look + 90s date stamp; the host moderates and releases a PIN gallery; slideshow/TV mode; admin page. **One Firebase project per event.** Live first event: project `wedding-disposal-camera`, region `asia-southeast1`. Business plan and market deck live in the owner's Artifact ("Ten Frames Go-to-Market"); working brand name: Ten Frames.
+A guest "QR disposable camera" web app for events (weddings first). Guests scan a QR, shoot ten frames in the browser with no preview, photos queue offline and upload; the server develops a film look + 90s date stamp; the host moderates and releases a PIN gallery; slideshow/TV mode; admin page. **One Firebase project per event.** Live first event: project `wedding-disposal-camera`, region `asia-southeast1`. Business plan and market deck live in the owner's Artifact ("Ten Frames Go-to-Market") and in `studio/marketing/research/gtm-deck.html`. **The brand name is still open** ("Ten Frames" was only a working title); the Marketing Agent proposes, the owner decides.
+
+## Studio agents (how the business runs itself)
+- `studio/POLICY.md` is the contract: agents propose with cost scoping, the owner approves anything with cost, price, brand, public exposure or client contact. Plain files in the repo are the system of record; Artifacts are convenience views only.
+- `studio/DECISIONS.md` (table, newest first; agents append, owner sets status), `studio/ROLES.md`, `studio/leads.csv`, `studio/marketing/{BACKLOG,RUNLOG}.md` and deliverables under `studio/marketing/<area>/`.
+- Marketing Agent: `.claude/skills/marketing/SKILL.md` (root copy identical). Run with `/marketing <task>` on the PC, or fire the "Marketing Agent run" Routine for a cloud run without the PC. Cloud runs cannot touch Google Cloud, pay for anything or post publicly.
+- Customer Success and other roles: deferred until the organisation brainstorm; notes in `studio/ROLES.md`.
 
 ## Where the code lives
 - GitHub: `limegre3n/limegre3n.github.io`, folder `wedding-camera/`, branch **`claude/wedding-camera-discovery-nw1ze1`** (all work is on this branch; it is not merged to the default branch yet).
