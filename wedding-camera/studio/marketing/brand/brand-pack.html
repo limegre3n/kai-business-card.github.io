@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brand Identity Pack</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@600;700&family=Archivo+Black&family=DM+Sans:wght@500;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Spectral:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@600;700&family=Archivo+Black&family=DM+Sans:wght@500;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Spectral:wght@500&family=Bricolage+Grotesque:wght@800&family=Manrope:wght@700&family=Fraunces:ital,wght@1,600&family=Sora:wght@700&display=swap">
 <style>
 /* Layout: one long scroll in the style of the research deck; numbered sections because the owner reads it top to bottom and the D-001 row cites section numbers. */
 :root{
@@ -129,6 +129,21 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .skin-latent .tc-word{font-family:"Spectral",Georgia,serif;font-weight:500;font-size:2.1rem;background:linear-gradient(90deg,#ebe6dc 40%,rgba(235,230,220,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
 .skin-latent .tc-sub{color:var(--c-acc);opacity:1}
 .setaside td:first-child{white-space:nowrap;font-weight:600}
+/* round 2 skins */
+.skin-roomful{--c-bg:#2b1f3d;--c-ink:#f3e9d6;--c-acc:#ff6b4a}
+.skin-roomful .tc-word{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:2rem;letter-spacing:-.02em}
+.skin-roomful .tc-sub{color:var(--c-acc);opacity:1}
+.skin-guestside{--c-bg:#eef6f2;--c-ink:#11403f;--c-acc:#1f8a7a}
+.skin-guestside .tc-word{font-family:"Manrope",system-ui,sans-serif;font-weight:700;font-size:1.8rem;letter-spacing:-.01em}
+.skin-hindsight{--c-bg:#15161a;--c-ink:#eef0f2;--c-acc:#d4a63a}
+.skin-hindsight .tc-word{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:2.1rem}
+.skin-hindsight .tc-sub{color:var(--c-acc);opacity:1}
+.skin-tableside{--c-bg:#efe6d8;--c-ink:#6b2130;--c-acc:#b8933f}
+.skin-tableside .tc-word{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:1.75rem;letter-spacing:-.01em}
+.skin-tableside::after{content:"";position:absolute;left:8%;right:8%;bottom:7%;height:2px;background:var(--c-ink);opacity:.5}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:8px 0 18px}
+.answers .card p{font-size:.92rem;margin:0}
+.answers .card h3{font-size:.95rem;margin-bottom:4px}
 .sources li{font-size:.9rem;overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
 html{scroll-behavior:smooth}
@@ -138,7 +153,7 @@ html{scroll-behavior:smooth}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h29v29H0z"/><path stroke="#000" d="M0 0.5h7m1 0h3m4 0h2m1 0h3m1 0h7M0 1.5h1m5 0h1m1 0h2m2 0h1m1 0h2m1 0h2m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h3m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m7 0h2m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m1 0h3m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m3 0h3m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h5m2 0h2M0 8.5h1m1 0h2m1 0h3m5 0h2m1 0h4m2 0h1m2 0h1m1 0h2M1 9.5h4m2 0h1m1 0h3m3 0h6m1 0h3m3 0h1M0 10.5h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m7 0h2M2 11.5h2m6 0h1m1 0h4m2 0h1m1 0h1m1 0h3m3 0h1M1 12.5h1m1 0h1m1 0h4m7 0h2m1 0h1m5 0h2M0 13.5h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m5 0h2m1 0h1m3 0h3M1 14.5h1m3 0h3m1 0h1m1 0h1m2 0h1m2 0h5m1 0h1m2 0h3M3 15.5h2m3 0h1m1 0h1m1 0h2m1 0h1m4 0h2m2 0h1m2 0h1M2 16.5h2m2 0h1m1 0h1m3 0h1m6 0h3m1 0h3m1 0h1M2 17.5h1m1 0h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h3M0 18.5h1m5 0h1m2 0h1m2 0h1m4 0h1m2 0h1m3 0h1m1 0h1M2 19.5h1m1 0h1m2 0h2m1 0h1m4 0h5m1 0h1m1 0h2m1 0h1M1 20.5h2m1 0h10m1 0h1m4 0h7M8 21.5h1m1 0h6m1 0h2m1 0h1m3 0h5M0 22.5h7m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m5 0h2m2 0h1m3 0h2m1 0h1M0 24.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m4 0h5m1 0h3M0 25.5h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m1 0h1m4 0h2m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h1m3 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m2 0h1m4 0h1m1 0h1m3 0h1m1 0h4m1 0h1M0 28.5h7m1 0h1m3 0h6m1 0h2m1 0h1m4 0h1"/></symbol></defs></svg>
 
 <div class="bar"><div class="bar-in"><span class="brand">Brand identity <small>D-001 · decision pack · 5 Dec 2026</small></span>
-<nav aria-label="Sections"><a href="#brief">Brief</a><a href="#shortlist">Shortlist</a><a href="#c1">Roll Call</a><a href="#c2">Saga</a><a href="#c3">Flashback</a><a href="#c4">No Retakes</a><a href="#c5">Proof</a><a href="#c6">Latent</a><a href="#aside">Set aside</a><a href="#checks">Checks</a><a href="#decision">Decision</a><a href="#sources">Sources</a></nav></div></div>
+<nav aria-label="Sections"><a href="#brief">Brief</a><a href="#shortlist">Shortlist</a><a href="#c1">Roll Call</a><a href="#c2">Saga</a><a href="#c3">Flashback</a><a href="#c4">No Retakes</a><a href="#c5">Proof</a><a href="#c6">Latent</a><a href="#aside">Set aside</a><a href="#checks">Checks</a><a href="#decision">Decision</a><a href="#sources">Sources</a><a href="#round2">Round 2</a></nav></div></div>
 
 <div class="wrap">
 
@@ -153,6 +168,7 @@ html{scroll-behavior:smooth}
     <div><div class="k">Registered</div><div class="v">Nothing. The agent ran public registry look-ups on 5 Dec (section 10); the trade mark, handle and microphone checks are the owner's.</div></div>
     <div><div class="k">Supersedes</div><div class="v">The 29 Nov pack, which recommended Ten Frames. Withdrawn on the owner's steer.</div></div>
   </div>
+  <div class="callout"><p><b>Round 2 added, 5 Dec evening.</b> After the owner's interview (Roll Call liked in direction, weak in search) there are four more names in <a href="#round2">section 13</a>: Roomful, Hindsight, Guestside and Tableside. The current recommendation is <b>Roomful</b>; sections 02 to 12 are round 1 and stand as the record.</p></div>
 </section>
 
 <section class="slide" id="brief">
@@ -561,7 +577,217 @@ html{scroll-behavior:smooth}
     <li>Latent camera apps: found by the 29 Nov run at <a href="https://www.producthunt.com/posts/latent">producthunt.com/posts/latent</a> and <a href="https://apps.apple.com/app/id6761459369">apps.apple.com/app/id6761459369</a> (accessed 29 Nov 2026 by that run; not re-opened today).</li>
     <li>The superseded 29 Nov pack and its findings (Ten Frames, Guest Roll, Kept Frames, Safelight, Kaki Cam, Filmwind; eight more set aside): git history of <span class="mono">studio/marketing/brand/brand-pack.html</span> and the Artifact listed in the backlog.</li>
     <li>Freelancer and studio logo ranges, agent-filed trade mark fees, time to registration: agent estimates from general market knowledge, no quotes taken. Marked as estimates wherever they appear.</li>
+    <li>Round 2 look-ups, 5 Dec 2026 (evening): SGNIC and Verisign RDAP as above for roomful, guestside, hindsight, tableside, vantage, plusone, reframe, flipside, allangles. Web searches the same day: no photo, event or camera product found under Roomful, Guestside or Hindsight; "Tableside" is used by restaurant ordering products (DoorDash Tableside Order &amp; Pay, Lightspeed Tableside, Square and Toast features). rooom.com is a similarly sounding German virtual-event platform, not a match.</li>
   </ul>
+</section>
+
+<!-- ============ ROUND 2 ============ -->
+<section class="slide" id="round2">
+  <div class="eyebrow"><span class="n">13</span><span>Round 2 · after the owner's interview</span><span class="tag">5 Dec 2026, evening</span></div>
+  <h2>Four names from the owner's own words</h2>
+  <p class="lede">The owner liked where Roll Call points but not what it does in search: a US news site, attendance apps and the plain phrase own the words. Twenty-three interview questions later, the brief is sharper. The names below are built from the answers, not from the film shelf.</p>
+
+  <h3>What the interview said</h3>
+  <div class="answers">
+    <div class="card"><h3>The business</h3><p>A studio with helpers, Singapore first but built to travel. Weddings first because they are easier to win; corporate for the repeat revenue. Buyers: the couple, and the HR or events manager.</p></div>
+    <div class="card"><h3>The feeling</h3><p>Playful and premium; "calm" rejected. The sentence a couple should say: "it was fun, and our friends captured what we couldn't see on the day". Admired tone: Joyful (RSVP sites) and Canva.</p></div>
+    <div class="card"><h3>The product</h3><p>The live wall, scrolling through ridiculous pictures together, and the couple seeing a perspective their photographer never had. The limit stays for good; the reveal comes about 1.5 to 2 hours into the event, not the next day.</p></div>
+    <div class="card"><h3>The name</h3><p>English only, stands alone, .com matters more than .sg, trade mark worth doing. A coined word is fine if the logo is an object or an act, not plain type. Memory, frame and roll resonate but need not be forced in. Neutral on nostalgia.</p></div>
+    <div class="card"><h3>Taste test</h3><p>Yes: Tableside. OK: Roll Call. No: Proof, Afterparty, Night Roll, Second Reel, Kept, Candid Hour, Undeveloped, Last Light, Shutter Club, Exposure. Reading: film and darkroom words are out; the room, the table and the other perspective are in.</p></div>
+    <div class="card"><h3>The steer</h3><p>"Lean into capturing the moment from a different perspective."</p></div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Name</th><th class="num">Mic</th><th class="num">Weddings</th><th class="num">Corporate</th><th class="num">Playful + premium</th><th class="num">Perspective</th><th class="num">Ownable in search</th><th class="num">Logo as object</th><th class="num">Total /35</th><th>Registry, 5 Dec</th></tr></thead>
+    <tbody class="score">
+      <tr><td><b>Roomful</b></td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num"><b>32</b></td><td>.sg free · .com.sg free · .com taken (1996)</td></tr>
+      <tr><td><b>Hindsight</b></td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">5</td><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num"><b>30</b></td><td>.sg free · .com.sg free · .com taken (2000)</td></tr>
+      <tr><td>Guestside</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">28</td><td>.sg free · .com.sg free · .com taken (Mar 2024, expires Mar 2027)</td></tr>
+      <tr><td>Tableside</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num">1</td><td class="num">4</td><td class="num">26</td><td>.sg free · .com.sg free · .com taken (2002)</td></tr>
+      <tr><td>Roll Call (round 1)</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td class="num">26</td><td>.sg taken (21 Nov 2026) · .com.sg free · .com taken (1995)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Same 1 to 5 judgment scale as round 1, with two columns swapped for what the owner weighed most: "playful + premium" and "ownable in search" (how likely the name alone brings up this business once it has a site and an Instagram). All four .com addresses are held by someone; other endings (.co, .app, .events) could not be looked up reliably from here and are a registrar check.</p>
+
+  <!-- Roomful -->
+  <h2 style="margin-top:34px">Roomful <span class="pill good">recommended</span></h2>
+  <p class="lede">A roomful of photographers. The whole room's view of the night, not one person's.</p>
+  <div class="cand">
+    <div>
+      <h3>Why it fits the brief</h3>
+      <p>The owner's sentence was "our friends captured what we couldn't see". A roomful is that: every seat a camera, the whole ballroom's perspective rather than the photographer's. It is playful without being cute and premium without being calm. It says nothing about film or numbers, so it survives every roadmap step, and it works at a D&amp;D the moment the MC says "a roomful of photographers tonight". It is an uncommon word with no event or photo business attached to it, so searching the name alone will find this business once there is a site and an Instagram.</p>
+      <h3>On the microphone</h3>
+      <p class="mcline">"Tonight there's a roomful of photographers, and it's you. Scan the Roomful card on your table."</p>
+      <div class="verdict"><span class="pill good">Strong</span><span class="note">Two syllables, a real word, and the MC's line is the brand's pitch.</span></div>
+      <h3>Risks to check</h3>
+      <ul>
+        <li>roomful.com has been held since 1996 (renewed to 2029), so it is not lapsing. The .sg and .com.sg are free; for the .com the realistic routes are an offer to the holder, or a form such as getroomful.com or roomful.co, checked at a registrar.</li>
+        <li>"Roomful" on its own is a quantity word; the tagline has to finish it. Corporate scored 4, not 5, for that reason.</li>
+        <li>IPOS similar-mark search, classes 41 and 42, as for every name.</li>
+      </ul>
+      <h3>Voice</h3>
+      <div class="voice"><p>A roomful of photographers.</p><p>See the night from every seat.</p><p>Revealed before dessert.</p></div>
+    </div>
+    <div>
+      <div class="wordmark" style="background:#2b1f3d">
+        <svg viewBox="0 0 360 120" role="img" aria-label="Roomful wordmark sketch: the word fills a room, the two o's are lenses"><rect width="360" height="120" fill="#2b1f3d"/><rect x="22" y="16" width="316" height="88" rx="10" fill="none" stroke="#f3e9d6" stroke-width="3"/><text x="112" y="82" text-anchor="end" font-family="'Bricolage Grotesque',system-ui,sans-serif" font-weight="800" font-size="62" fill="#f3e9d6">R</text><text x="200" y="82" text-anchor="start" font-family="'Bricolage Grotesque',system-ui,sans-serif" font-weight="800" font-size="62" fill="#f3e9d6" letter-spacing="-1">mful</text><g><circle cx="136" cy="62" r="17" fill="none" stroke="#f3e9d6" stroke-width="7"/><circle cx="136" cy="62" r="5" fill="#ff6b4a"/><circle cx="176" cy="62" r="17" fill="none" stroke="#f3e9d6" stroke-width="7"/><circle cx="176" cy="62" r="5" fill="#ff6b4a"/></g></svg>
+      </div>
+      <div class="facts"><dl>
+        <dt>Logo as object</dt><dd>The word fills a room: a rounded rectangle the letters press against, edge to edge, full. The two o's are lenses, two eyes looking around the room. On the app icon the room shrinks to the two lenses alone.</dd>
+        <dt>Palette</dt><dd><div class="swatches"><span class="sw"><i style="background:#2b1f3d"></i>ballroom plum #2b1f3d</span><span class="sw"><i style="background:#ff6b4a"></i>confetti coral #ff6b4a</span><span class="sw"><i style="background:#f3e9d6"></i>champagne #f3e9d6</span><span class="sw"><i style="background:#7a6a94"></i>dusk #7a6a94</span></div></dd>
+        <dt>Type</dt><dd>Bricolage Grotesque 800 for the wordmark; Public Sans for text; IBM Plex Mono for numbers.</dd>
+        <dt>Sub-brand</dt><dd>"Roomful Party" works.</dd>
+      </dl></div>
+      <div class="mockwrap">
+        <div class="tcard skin-roomful" aria-label="Sample table card, Roomful">
+          <div><p class="tc-word">Roomful</p><div class="tc-sub">guest camera · table 12</div></div>
+          <div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR code"><use href="#qr"/></svg></div>
+          <p class="tc-how"><b>Scan. Shoot. See it before dessert.</b>No app. A few shots each. No previews, no retakes.</p>
+          <div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div>
+        </div>
+        <p class="note">A6 table-card mock; the QR is a demo code.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hindsight -->
+  <h2 style="margin-top:34px">Hindsight <span class="pill good">second</span></h2>
+  <p class="lede">The view you only get afterwards. Two hours later, on the wall, the night as everyone else saw it.</p>
+  <div class="cand">
+    <div>
+      <h3>Why it fits the brief</h3>
+      <p>Hindsight is the other perspective and the delayed reveal in one word: you see it later, and you see what you missed. It is the cleverest name on either list, which is where the premium comes from, and it is playful on a mic because everyone knows the phrase. Corporate audiences get the joke too ("the annual dinner, in hindsight"). It carries no film word and no number.</p>
+      <h3>On the microphone</h3>
+      <p class="mcline">"Scan the Hindsight card on your table. Take a few shots now. In two hours you'll see the night the way everyone else did."</p>
+      <div class="verdict"><span class="pill good">Strong</span><span class="note">A word every guest knows; the second sentence explains the product.</span></div>
+      <h3>Risks to check</h3>
+      <ul>
+        <li>"In hindsight" also means regret. The brand has to keep the word on the warm side ("the view you only get afterwards"), never near "mistakes".</li>
+        <li>hindsight.com held since 2000; .sg and .com.sg free. A common English word, so search is only partly ownable: no photo or event brand was found using it, but dictionary pages and other uses will sit above the site for a while.</li>
+        <li>IPOS similar-mark search, classes 41 and 42.</li>
+      </ul>
+      <h3>Voice</h3>
+      <div class="voice"><p>The view you only get afterwards.</p><p>Shoot now. Hindsight at nine.</p><p>Everything you missed while you were in it.</p></div>
+    </div>
+    <div>
+      <div class="wordmark" style="background:#15161a">
+        <svg viewBox="0 0 360 120" role="img" aria-label="Hindsight wordmark sketch: an arrow curls back over the word"><rect width="360" height="120" fill="#15161a"/><text x="180" y="82" text-anchor="middle" font-family="'Fraunces',Georgia,serif" font-style="italic" font-weight="600" font-size="60" fill="#eef0f2">Hindsight</text><path d="M302 44 C 304 10, 72 10, 60 38" fill="none" stroke="#d4a63a" stroke-width="4" stroke-linecap="round"/><polygon points="56,48 50,30 70,36" fill="#d4a63a"/></svg>
+      </div>
+      <div class="facts"><dl>
+        <dt>Logo as object</dt><dd>An arrow leaves the end of the word and curls back over it to the start: looking back. The arrow alone is the app icon and the "reveal" animation on the live wall. The italic serif keeps it premium; the gold arrow keeps it playful.</dd>
+        <dt>Palette</dt><dd><div class="swatches"><span class="sw"><i style="background:#15161a"></i>ink #15161a</span><span class="sw"><i style="background:#d4a63a"></i>gold #d4a63a</span><span class="sw"><i style="background:#eef0f2"></i>fog #eef0f2</span><span class="sw"><i style="background:#5b6472"></i>slate #5b6472</span></div></dd>
+        <dt>Type</dt><dd>Fraunces italic 600 for the wordmark; Public Sans for text; IBM Plex Mono for numbers.</dd>
+        <dt>Sub-brand</dt><dd>"Hindsight Party" is fine.</dd>
+      </dl></div>
+      <div class="mockwrap">
+        <div class="tcard skin-hindsight" aria-label="Sample table card, Hindsight">
+          <div><p class="tc-word">Hindsight</p><div class="tc-sub">guest camera · table 12</div></div>
+          <div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR code"><use href="#qr"/></svg></div>
+          <p class="tc-how"><b>Scan. Shoot. See it before dessert.</b>No app. A few shots each. No previews, no retakes.</p>
+          <div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div>
+        </div>
+        <p class="note">A6 table-card mock; the QR is a demo code.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guestside -->
+  <h2 style="margin-top:34px">Guestside</h2>
+  <p class="lede">The guest side of the day. The perspective, said plainly, in a word nobody else owns.</p>
+  <div class="cand">
+    <div>
+      <h3>Why it fits the brief</h3>
+      <p>The most literal answer to the steer: the photographer stands on one side of the day, the guests on the other, and this is their side. Coined, so search is ownable, and clear enough that no tagline is needed. Corporate reads it without blinking. What it lacks is play: it is a good description more than a good name, which is why it scores below the two above.</p>
+      <h3>On the microphone</h3>
+      <p class="mcline">"Scan the Guestside card on your table. This is your side of the night; the couple will see it in two hours."</p>
+      <div class="verdict"><span class="pill good">Clear</span><span class="note">Understood first time; "guest" and "side" are both everyday words.</span></div>
+      <h3>Risks to check</h3>
+      <ul>
+        <li>guestside.com was registered in March 2024 and expires in March 2027: likely a speculative holding, and the one .com on this list that might be bought or might lapse. Worth a registrar watch.</li>
+        <li>The "Guest-" prefix is where the competitors live (Guestpix, GuestCam) and where hotel software lives (GuestService, Guesty). Ownable, but not alone in the neighbourhood.</li>
+        <li>IPOS similar-mark search, classes 41 and 42.</li>
+      </ul>
+      <h3>Voice</h3>
+      <div class="voice"><p>Your side of the night.</p><p>What the photographer never saw.</p><p>Revealed before dessert.</p></div>
+    </div>
+    <div>
+      <div class="wordmark" style="background:#eef6f2">
+        <svg viewBox="0 0 360 120" role="img" aria-label="Guestside wordmark sketch: the word sits inside the back of a phone, camera bump as the dot"><rect width="360" height="120" fill="#eef6f2"/><rect x="40" y="12" width="290" height="96" rx="18" fill="none" stroke="#11403f" stroke-width="3"/><rect x="54" y="24" width="34" height="34" rx="9" fill="#11403f"/><circle cx="71" cy="41" r="8" fill="#eef6f2"/><circle cx="71" cy="41" r="3" fill="#1f8a7a"/><text x="100" y="86" text-anchor="start" font-family="'Manrope',system-ui,sans-serif" font-weight="700" font-size="42" fill="#11403f" letter-spacing="-1">Guestside</text></svg>
+      </div>
+      <div class="facts"><dl>
+        <dt>Logo as object</dt><dd>The word sits inside the back of a phone held up at a table, the camera bump in the corner. It is the object every guest actually uses, seen from the side the couple never sees. The bump alone is the app icon.</dd>
+        <dt>Palette</dt><dd><div class="swatches"><span class="sw"><i style="background:#11403f"></i>pine #11403f</span><span class="sw"><i style="background:#1f8a7a"></i>lens teal #1f8a7a</span><span class="sw"><i style="background:#eef6f2"></i>mint white #eef6f2</span><span class="sw"><i style="background:#f2b544"></i>flash #f2b544</span></div></dd>
+        <dt>Type</dt><dd>Manrope 700 for the wordmark; Public Sans for text; IBM Plex Mono for numbers.</dd>
+        <dt>Sub-brand</dt><dd>"Guestside Party" is fine.</dd>
+      </dl></div>
+      <div class="mockwrap">
+        <div class="tcard skin-guestside" aria-label="Sample table card, Guestside">
+          <div><p class="tc-word">Guestside</p><div class="tc-sub">guest camera · table 12</div></div>
+          <div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR code"><use href="#qr"/></svg></div>
+          <p class="tc-how"><b>Scan. Shoot. See it before dessert.</b>No app. A few shots each. No previews, no retakes.</p>
+          <div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div>
+        </div>
+        <p class="note">A6 table-card mock; the QR is a demo code.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableside -->
+  <h2 style="margin-top:34px">Tableside <span class="pill warn">the owner's yes, with a search problem</span></h2>
+  <p class="lede">Where the card sits and where the guests are. It passed the owner's taste test; it fails the same search test as Roll Call.</p>
+  <div class="cand">
+    <div>
+      <h3>Why it fits the brief</h3>
+      <p>The best corporate word on either list: a D&amp;D is a room of tables, and the card lives on each one. It is the guests' perspective by location, and the MC line is almost a tautology, which makes it impossible to get wrong.</p>
+      <h3>On the microphone</h3>
+      <p class="mcline">"Scan the Tableside card on your table."</p>
+      <div class="verdict"><span class="pill good">Strong</span><span class="note">Said once, remembered. In corporate rooms it sounds like it belongs.</span></div>
+      <h3>Risks to check</h3>
+      <ul>
+        <li><b>Search is owned by restaurant technology:</b> DoorDash's Tableside Order &amp; Pay, Lightspeed Tableside, and "tableside ordering" features from Square and Toast. Typing the name alone would land on them for years. This is the Roll Call problem again, which is why it scored 1 on ownable search.</li>
+        <li>tableside.com held since 2002; .sg and .com.sg free.</li>
+        <li>IPOS similar-mark search, classes 41 and 42 and, given the restaurant products, class 9.</li>
+      </ul>
+      <h3>Voice</h3>
+      <div class="voice"><p>Every table, every angle.</p><p>Shot from your seat.</p><p>Revealed before dessert.</p></div>
+    </div>
+    <div>
+      <div class="wordmark" style="background:#efe6d8">
+        <svg viewBox="0 0 360 120" role="img" aria-label="Tableside wordmark sketch: the word stands on a table line with a tent card"><rect width="360" height="120" fill="#efe6d8"/><text x="170" y="72" text-anchor="middle" font-family="'Sora',system-ui,sans-serif" font-weight="700" font-size="48" fill="#6b2130" letter-spacing="-1">Tableside</text><line x1="30" y1="92" x2="330" y2="92" stroke="#6b2130" stroke-width="3"/><polygon points="296,92 310,66 324,92" fill="#b8933f"/><rect x="304" y="78" width="12" height="8" fill="#efe6d8"/></svg>
+      </div>
+      <div class="facts"><dl>
+        <dt>Logo as object</dt><dd>The word stands on a table line, with a small tent card at the end of it: the thing guests will actually see. The tent card alone is the app icon.</dd>
+        <dt>Palette</dt><dd><div class="swatches"><span class="sw"><i style="background:#efe6d8"></i>linen #efe6d8</span><span class="sw"><i style="background:#6b2130"></i>oxblood #6b2130</span><span class="sw"><i style="background:#b8933f"></i>brass #b8933f</span><span class="sw"><i style="background:#2f2a26"></i>walnut #2f2a26</span></div></dd>
+        <dt>Type</dt><dd>Sora 700 for the wordmark; Public Sans for text; IBM Plex Mono for numbers.</dd>
+        <dt>Sub-brand</dt><dd>"Tableside Party" is fine.</dd>
+      </dl></div>
+      <div class="mockwrap">
+        <div class="tcard skin-tableside" aria-label="Sample table card, Tableside">
+          <div><p class="tc-word">Tableside</p><div class="tc-sub">guest camera · table 12</div></div>
+          <div class="tc-qr"><svg viewBox="0 0 29 29" role="img" aria-label="Sample QR code"><use href="#qr"/></svg></div>
+          <p class="tc-how"><b>Scan. Shoot. See it before dessert.</b>No app. A few shots each. No previews, no retakes.</p>
+          <div class="tc-foot"><span>Your event name</span><span>DD MMM 2027</span></div>
+        </div>
+        <p class="note">A6 table-card mock; the QR is a demo code.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:34px">Also considered in round 2</h3>
+  <div class="tbl"><table class="setaside">
+    <thead><tr><th>Name</th><th>Why it was set aside</th></tr></thead>
+    <tbody>
+      <tr><td>Plus One</td><td>Every guest as the photographer's plus-one: the most wedding-native idea, with a built-in "+1" mark. Set aside because the phrase is everywhere (plusone.sg taken Mar 2025, plusone.com since 1995) and it means little at a company dinner.</td></tr>
+      <tr><td>Vantage</td><td>Perspective in one premium word, but calm rather than playful, and vantage.sg, vantage.com.sg and vantage.com are all held.</td></tr>
+      <tr><td>Reframe</td><td>"Your wedding, reframed" uses the owner's word "frame" and the perspective idea; reframe.sg taken Oct 2025 and the word belongs to coaching and therapy in search.</td></tr>
+      <tr><td>Flipside · All Angles</td><td>Both say the perspective; both are common phrases with held .coms and agencies already using them.</td></tr>
+      <tr><td>Unseen · Backstage</td><td>Evocative but on the calm or dark side; the owner rejected calm.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin-top:28px">Recommendation after round 2</h3>
+  <p><b>Roomful.</b> It is the only name on either list that is playful, premium, free in Singapore, uncommon enough to own in search, and still true at every step of the roadmap. Its one real cost is that roomful.com is held by someone who has kept it since 1996, so the .com is a purchase or a variant. <b>Hindsight</b> is the alternative if the owner wants the cleverer, more premium word and accepts a common-word search for a year. Guestside is the safe fallback. Tableside and Roll Call are the two the owner liked that the search engines will not let them own.</p>
+  <p>Same owner checks as section 10, on Roomful first. D-001 is updated with the round-2 names.</p>
 </section>
 
 </div>

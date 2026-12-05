@@ -13,6 +13,9 @@ link, if any, sits beside the file path.
 | 5 | Premium feature brainstorm (effort / impact / price effect) | engineering requests | todo | | ranked; file requests below |
 | 6 | Landing page spec, then page + booking form as PR | landing | todo | | form output = ops/brief.schema.json shape |
 | 7 | Lead-reply templates | templates | todo | | enquiry, quote, follow-up, after-event |
+| 8 | Business structure and liability: sole proprietorship vs Pte Ltd, service terms with a liability cap, public liability and professional indemnity insurance → decision row | business | todo | | Owner asked 5 Dec. Agent drafts options with ACRA fees (sole prop SGD 115; Pte Ltd SGD 315 + secretary and filing each year), insurance quotes and a terms template; the owner confirms with a lawyer or accountant. Not legal advice. |
+| 9 | Data-security proof for corporate buyers: what to hold now (PDPA notice, DPA, retention, access controls) and what to plan for (PDPC Data Protection Trustmark, vendor questionnaires, cyber insurance; ISO 27001 only if a client requires it) → decision row with costs | corporate | todo | | Owner's steer 5 Dec: corporates will ask. Builds on the privacy-pack engineering request below. |
+| 10 | This repository is public: `studio/` (prices, strategy, decisions, run logs) is readable by anyone → owner decision | housekeeping | todo | | Found 5 Dec. Options: make the repo private (GitHub Pages for a user site then needs a paid plan), or move `studio/` and the app to a private repo and keep only the public site here. Until decided, nothing confidential goes into `studio/`; the owner's growth roadmap from the 5 Dec interview is held by the owner, not written here. |
 
 ## Engineering requests (from marketing to engineering)
 

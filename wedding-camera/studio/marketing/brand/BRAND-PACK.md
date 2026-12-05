@@ -280,6 +280,107 @@ move with promotions; IPOS fees are the official schedule as of 1 Sep 2025; free
 figures are typical ranges, not quotes. Not legal advice; the IPOS search is a screen, not a
 clearance opinion.
 
+## 9. Round 2 (5 Dec 2026, evening, after the owner's interview)
+
+The owner liked where Roll Call points but not what it does in search (a US news site,
+attendance apps and the plain phrase own the words). Twenty-three interview questions sharpened
+the brief. Summary of the answers (the owner's roadmap items are deliberately not recorded here;
+this repository is public):
+
+- **Business:** a studio with helpers; Singapore first but built to travel; weddings first,
+  corporate for repeat revenue; buyers are the couple and the HR or events manager.
+- **Feeling:** playful and premium, "calm" rejected. The sentence a couple should say: "it was
+  fun, and our friends captured what we couldn't see on the day". Admired tone: Joyful, Canva.
+- **Product:** the live wall, scrolling through ridiculous pictures together, the couple seeing a
+  perspective their photographer never had. The limit stays for good; the reveal comes about
+  1.5 to 2 hours into the event.
+- **Name:** English only, stands alone, .com matters more than .sg, trade mark worth doing. A
+  coined word is fine if the logo is an object or an act, not plain type. Memory, frame, roll
+  resonate but need not be forced. Neutral on nostalgia. Brand stands alone, not founder-led.
+- **Taste test:** yes Tableside; OK Roll Call; no to Proof, Afterparty, Night Roll, Second Reel,
+  Kept, Candid Hour, Undeveloped, Last Light, Shutter Club, Exposure. Film and darkroom words
+  are out; the room, the table and the other perspective are in.
+- **Steer:** lean into capturing the moment from a different perspective.
+
+### Round-2 candidates
+
+Scores 1–5, agent's judgment; two columns swapped for what the owner weighed most.
+
+| Name | Mic | Weddings | Corporate | Playful + premium | Perspective | Ownable in search | Logo as object | Total /35 | Registry, 5 Dec |
+|---|---|---|---|---|---|---|---|---|---|
+| **Roomful** | 5 | 5 | 4 | 5 | 4 | 5 | 4 | **32** | .sg free · .com.sg free · .com taken (1996, renewed to 2029) |
+| **Hindsight** | 5 | 4 | 4 | 5 | 5 | 3 | 4 | **30** | .sg free · .com.sg free · .com taken (2000) |
+| Guestside | 4 | 4 | 4 | 3 | 5 | 4 | 4 | 28 | .sg free · .com.sg free · .com taken (Mar 2024, expires Mar 2027) |
+| Tableside | 5 | 4 | 5 | 3 | 4 | 1 | 4 | 26 | .sg free · .com.sg free · .com taken (2002) |
+| Roll Call (round 1) | 5 | 5 | 5 | 4 | 3 | 1 | 3 | 26 | .sg taken (21 Nov 2026) · .com.sg free · .com taken (1995) |
+
+Other endings (.co, .app, .events) could not be looked up reliably from here; a registrar check.
+
+**Roomful (recommended).** A roomful of photographers: the whole room's view of the night, not
+one person's. Playful without being cute, premium without being calm, no film word, no number,
+true at every roadmap step; an uncommon word with no event or photo business attached, so the
+name alone will find the business once there is a site and an Instagram. MC: "Tonight there's a
+roomful of photographers, and it's you. Scan the Roomful card on your table." Risks: roomful.com
+held since 1996 (renewed to 2029), so the .com is an offer to the holder or a variant such as
+getroomful.com or roomful.co; "roomful" alone is a quantity word, so the tagline finishes it;
+IPOS search as for every name. Logo as object: the word fills a rounded "room" edge to edge, the
+two o's are lenses (two eyes looking round the room); the app icon is the two lenses alone.
+Palette: ballroom plum #2b1f3d · confetti coral #ff6b4a · champagne #f3e9d6 · dusk #7a6a94.
+Type: Bricolage Grotesque 800 · Public Sans · IBM Plex Mono. Voice: "A roomful of
+photographers." · "See the night from every seat." · "Revealed before dessert." Sub-brand:
+"Roomful Party".
+
+**Hindsight (second).** The view you only get afterwards: the other perspective and the delayed
+reveal in one word; the cleverest name on either list, which is where the premium comes from;
+everyone knows the phrase, so it is playful on a mic; corporate gets the joke ("the annual
+dinner, in hindsight"). MC: "Scan the Hindsight card on your table. Take a few shots now. In two
+hours you'll see the night the way everyone else did." Risks: "in hindsight" also means regret,
+so the brand keeps the word warm; hindsight.com held since 2000, .sg and .com.sg free; a common
+word, so search is only partly ownable (no photo or event brand found using it). Logo as object:
+an arrow leaves the end of the word and curls back over it to the start; the arrow alone is the
+app icon and the reveal animation. Palette: ink #15161a · gold #d4a63a · fog #eef0f2 · slate
+#5b6472. Type: Fraunces italic 600 · Public Sans · IBM Plex Mono. Voice: "The view you only get
+afterwards." · "Shoot now. Hindsight at nine." · "Everything you missed while you were in it."
+
+**Guestside.** The guest side of the day: the perspective said plainly, in a coined word nobody
+else owns; clear enough to need no tagline; corporate reads it without blinking; lacks play, a
+good description more than a good name. MC: "Scan the Guestside card on your table. This is your
+side of the night; the couple will see it in two hours." Risks: guestside.com registered Mar
+2024, expires Mar 2027 (likely speculative; the one .com here that might be bought or lapse;
+registrar watch); the "Guest-" prefix is where competitors (Guestpix, GuestCam) and hotel
+software live. Logo as object: the word inside the back of a phone held up at a table, the camera
+bump in the corner; the bump alone is the icon. Palette: pine #11403f · lens teal #1f8a7a · mint
+white #eef6f2 · flash #f2b544. Type: Manrope 700 · Public Sans · IBM Plex Mono. Voice: "Your side
+of the night." · "What the photographer never saw." · "Revealed before dessert."
+
+**Tableside (the owner's yes, with a search problem).** Where the card sits and where the guests
+are; the best corporate word on either list; the MC line is almost a tautology ("Scan the
+Tableside card on your table"). Risk: search is owned by restaurant technology (DoorDash
+Tableside Order & Pay, Lightspeed Tableside, Square and Toast "tableside ordering"), the Roll
+Call problem again; tableside.com held since 2002, .sg and .com.sg free; IPOS classes 41, 42 and
+9. Logo as object: the word standing on a table line with a tent card at the end. Palette: linen
+#efe6d8 · oxblood #6b2130 · brass #b8933f · walnut #2f2a26. Type: Sora 700. Voice: "Every table,
+every angle." · "Shot from your seat."
+
+**Also considered in round 2:** Plus One (wedding-native, built-in "+1" mark; phrase everywhere,
+plusone.sg taken Mar 2025, weak at a company dinner) · Vantage (calm; .sg, .com.sg and .com all
+held) · Reframe (uses "frame" and the perspective; reframe.sg taken Oct 2025; belongs to
+coaching in search) · Flipside, All Angles (common phrases, held .coms, agencies using them) ·
+Unseen, Backstage (calm or dark; the owner rejected calm).
+
+**Recommendation after round 2:** Roomful. The only name on either list that is playful,
+premium, free in Singapore, uncommon enough to own in search, and still true at every roadmap
+step; its one real cost is the .com. Hindsight if the owner wants the cleverer word and accepts a
+common-word search for a year. Guestside as the safe fallback. Tableside and Roll Call are the
+two the owner liked that the search engines will not let them own. Same owner checks as section
+6, on Roomful first.
+
+Round-2 sources: SGNIC and Verisign RDAP as above for roomful, guestside, hindsight, tableside,
+vantage, plusone, reframe, flipside, allangles (5 Dec 2026); web searches the same day found no
+photo, event or camera product under Roomful, Guestside or Hindsight, and restaurant ordering
+products under Tableside (DoorDash merchants.doordash.com, Lightspeed lightspeedhq.com, Square
+squareup.com, Toast pos.toasttab.com).
+
 ## 8. Sources (accessed 5 Dec 2026 unless stated)
 
 - Snaps per phone setting: `ops/brief.schema.json` (`defaultSnaps`, 1–100, default 10); `docs/PRD.md` ADMIN-005.

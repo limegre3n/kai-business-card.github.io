@@ -2,6 +2,13 @@
 
 Newest first. Every run appends: Done / Waiting for the owner / Could not do / Next run.
 
+## 2026-12-05 (evening) — Round 2 of names after the owner's interview
+
+**Done:** The owner answered 23 interview questions (Roll Call liked in direction, weak in search; playful and premium; the reveal 1.5–2 h into the event; the limit permanent; English only, stands alone, .com for scale; logo must be an object or an act; lean into the different perspective). Four new names worked up with the same treatment plus logo-as-object sketches: Roomful (recommended), Hindsight, Guestside, Tableside (the owner's yes, flagged for search). Registry look-ups for nine names; web checks for conflicts. Pack section 13 / BRAND-PACK.md section 9, D-001 round-2 table, decisions row and Artifact updated. Backlog rows 8–10 added: business structure and liability (the owner's question), data-security proof for corporates, and the repository being public.
+**Waiting for the owner:** D-001 with Roomful first; the owner's checks (section 10 of the pack) on Roomful, then Hindsight. Whether to make the repository private (backlog 10).
+**Could not do:** .co, .app and .events look-ups (rate-limited or blocked from here); who holds roomful.com and hindsight.com. The growth roadmap the owner described is not logged because the repository is public; it stays with the owner until backlog 10 is decided.
+**Next run:** On a name: reskin, option B row, logo row. Draft the business-structure options (backlog 8) with ACRA fees and insurance quotes for a decision row.
+
 ## 2026-12-05 — Brand identity pack revised on the owner's steer (D-001)
 
 **Done:**
