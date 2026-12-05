@@ -2,6 +2,30 @@
 
 Newest first. Every run appends: Done / Waiting for the owner / Could not do / Next run.
 
+## 2026-12-05 — Brand identity pack revised on the owner's steer (D-001)
+
+**Done:**
+- The owner's steer taken: no number in the name (snaps per phone is a per-event setting, 1–100, `ops/brief.schema.json`; admins grant more on the night), and the name must suit weddings and corporate alike. "Ten Frames", recommended on 29 Nov, is withdrawn; that pack is superseded.
+- New pack, `studio/marketing/brand/BRAND-PACK.md` (source of truth), `brand-pack.html` and `table-cards.html`: six number-free candidates across the deck's directions and new ones (Roll Call, Proof, Saga, Flashback, No Retakes, Latent), each with rationale, MC line and verdict in English and for a bilingual MC, wedding and corporate fit, risks, logo direction, palette, type, voice, sub-brand and an A6 table-card mock with a real QR to a demo link. Ten names considered and set aside with reasons (incl. Ten Frames, Wind-On, Sprocket, Light Leak, Unposed, Afterglow).
+- Public registry look-ups (SGNIC and Verisign RDAP, 5 Dec): rollcall.sg registered 21 Nov 2026, saga.sg registered Jul 2026 (saga.com.sg since 2000), flashback.sg registered Jul 2025; proof.sg, noretakes.sg, latent.sg, rollcall.com.sg, flashback.com.sg free; all six .com addresses taken. Look-ups only; nothing registered.
+- Manual checks for the owner with costs and sources: IPOS similar-mark search free, filing SGD 280 per class with pre-approved wording or 410 otherwise; ACRA SGD 15 + 100 a year; .sg about SGD 45–65 a year (estimate); .com about SGD 15 at cost; handles free.
+- D-001 revised in `studio/DECISIONS.md` and `studio/decisions/D-001.md` with five options, SGD one-off and monthly, assumptions, time, the do-nothing case, and the recommendation: Roll Call if the owner's look at rollcall.sg shows it parked and IPOS is clear (trading on rollcall.com.sg), otherwise Proof; then option B (hold the address and handle, SGD 60–80 in year one).
+- Private Artifact of the pack: https://claude.ai/artifact/4iBd3tGuc7tRpohcDMJ7rM. Reconciled with the 29 Nov run's branch (pitch book, channel plan and D-002 untouched) and pushed to `studio/marketing`; pull request #2 updated.
+
+**Waiting for the owner:**
+- **D-001**: pick a name (or send the agent back with a steer), run the checks (microphone, Google, IPOS, handle; one minute on rollcall.sg), and say whether option B is approved.
+- **D-002** channel order (from 29 Nov).
+- Pull request #2 `studio: brand identity pack (D-001)` against `claude/wedding-camera-discovery-nw1ze1`.
+- Still open from 29 Nov: pitch book images (12 slots), the three questions (first event numbers and consent, existing registered business, three founding-event hosts).
+
+**Could not do:**
+- IPOS register, ACRA names and Instagram or TikTok handles: not checked from the cloud; they are the owner's checks by policy. Who holds rollcall.sg, saga.sg and flashback.sg could not be seen (registrant details are withheld); a web search found no Singapore event or photo business under any of the three names.
+- Pitch book reskin: waits for the name.
+
+**Next run:**
+- On D-001 approval: put the name into the pitch book, leave-behind and table cards, reprint the PDFs, raise the address-and-handle row (option B) and the logo row.
+- Backlog 4, pitch video (D-003); backlog 5, premium feature brainstorm.
+
 ## 2026-11-29 — First run: brand pack, pitch book and channel plan, all ready for review
 
 **Done:**
