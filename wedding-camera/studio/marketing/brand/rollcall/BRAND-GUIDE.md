@@ -74,7 +74,16 @@ nothing else competes with the photographs.
 
 ## 4. Logo system
 
-Direction for a designer's final drawing (freelancer SGD 150–600, estimate), not final artwork.
+**Symbol marks (9 Dec, round 5).** The owner asked for a real mark, not styled letters. Five
+symbols were drawn as vectors and rated over five rounds; files, round sheets and scores are in
+`logos/README.md`. Recommended: **the film speech bubble** (primary symbol, 9/10), **the strip of
+film whose frames are people** (device mark for registration and print, 9/10), **the peeking
+crowd** (the playful face, 9/10), the smiling reel (app icon and wall badge, 8.5) and the tick in
+a film frame (corporate alternative, 8). The wordmark below is the lockup beside the symbol:
+symbol at cap height, one sprocket row of clear space between. Canvas board 07.
+
+**Wordmark.** Direction for a designer's final drawing (freelancer SGD 150–600, estimate), not
+final artwork.
 
 - **Primary wordmark, stacked.** ROLL over CALL in Barlow Condensed 700, framed above and below
   by sprocket rows, so the word sits in a 35 mm strip like a frame. Cards, signage, app splash.

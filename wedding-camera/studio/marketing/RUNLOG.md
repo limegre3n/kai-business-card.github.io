@@ -2,6 +2,13 @@
 
 Newest first. Every run appends: Done / Waiting for the owner / Could not do / Next run.
 
+## 2026-12-09 (later) — Symbol marks for Roll Call, five rounds
+
+**Done:** The owner rejected the lettered marks as low-effort. Five rounds of symbol marks drawn as one-colour vectors, rendered on cream and black at 220, 64 and 24 px and beside the wordmark, rated 0–10 each round (`studio/marketing/brand/rollcall/logos/`, with the round sheets). Finalists: film speech bubble (9), peeking crowd (9), strip of film whose frames are people (9), smiling reel (8.5), tick in a film frame (8). Dropped with reasons: hand with lens, roll with leader, every RC monogram, round table, tally strips, audience under a screen. Canvas board 07 added; guide section 4 updated.
+**Waiting for the owner:** a pick among the five (or a steer for a sixth round), D-001, D-004 for the designer's final drawing.
+**Could not do:** Optical corrections and production artwork, which need a designer; image-generation tools were not used because they would spend the owner's credits.
+**Next run:** Lockups, app icon and favicon exports for the chosen mark; reskin of cards and pitch book.
+
 ## 2026-12-09 — Roll Call brand identity and brand-side marketing plan
 
 **Done:** On the owner's steer to build on Roll Call: `studio/marketing/brand/rollcall/BRAND-GUIDE.md` (colour from Sanzo Wada's *A Dictionary of Colour Combinations*, combinations 298, 325 and 340 with the book's CMYK; typography; logo system with construction, clear space and misuse; styling; voice) and `MARKETING-PLAN.md` (brand platform, architecture, audiences and pillars tied to PRD facts, verbal identity, touchpoints with costs, 90-day rollout, owning a common name in search, content pillars, planned product ideas, trade mark and business identity, D-004 budget, measures, risks). Claude Design canvas with six boards: https://claude.ai/artifact/1NpQc3U1rjLcjKMhu9p84u (source in `design-canvas/`). D-004 raised (brand rollout budget). Engineering requests filed: the guest reel (5–10 s clips auto-compiled into one reel) and product theme values. Backlog row 11.
