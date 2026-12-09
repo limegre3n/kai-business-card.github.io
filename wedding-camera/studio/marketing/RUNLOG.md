@@ -2,6 +2,13 @@
 
 Newest first. Every run appends: Done / Waiting for the owner / Could not do / Next run.
 
+## 2026-12-09 — Roll Call brand identity and brand-side marketing plan
+
+**Done:** On the owner's steer to build on Roll Call: `studio/marketing/brand/rollcall/BRAND-GUIDE.md` (colour from Sanzo Wada's *A Dictionary of Colour Combinations*, combinations 298, 325 and 340 with the book's CMYK; typography; logo system with construction, clear space and misuse; styling; voice) and `MARKETING-PLAN.md` (brand platform, architecture, audiences and pillars tied to PRD facts, verbal identity, touchpoints with costs, 90-day rollout, owning a common name in search, content pillars, planned product ideas, trade mark and business identity, D-004 budget, measures, risks). Claude Design canvas with six boards: https://claude.ai/artifact/1NpQc3U1rjLcjKMhu9p84u (source in `design-canvas/`). D-004 raised (brand rollout budget). Engineering requests filed: the guest reel (5–10 s clips auto-compiled into one reel) and product theme values. Backlog row 11.
+**Waiting for the owner:** D-001 status (the owner's steer is Roll Call; the row is still Proposed until the owner sets it), the owner's checks, D-004, and the two open rows from 5 Dec (business structure, public repository).
+**Could not do:** Final logo vectors (a designer's drawing, D-004); any look at who holds rollcall.sg; the owner's other roadmap items stay unrecorded while the repository is public.
+**Next run:** On D-001 and D-004: brief the logo drawing, reskin the pitch book and cards, request the theme values; then the pitch video (D-003) and lead-reply templates.
+
 ## 2026-12-05 (evening) — Round 2 of names after the owner's interview
 
 **Done:** The owner answered 23 interview questions (Roll Call liked in direction, weak in search; playful and premium; the reveal 1.5–2 h into the event; the limit permanent; English only, stands alone, .com for scale; logo must be an object or an act; lean into the different perspective). Four new names worked up with the same treatment plus logo-as-object sketches: Roomful (recommended), Hindsight, Guestside, Tableside (the owner's yes, flagged for search). Registry look-ups for nine names; web checks for conflicts. Pack section 13 / BRAND-PACK.md section 9, D-001 round-2 table, decisions row and Artifact updated. Backlog rows 8–10 added: business structure and liability (the owner's question), data-security proof for corporates, and the repository being public.
