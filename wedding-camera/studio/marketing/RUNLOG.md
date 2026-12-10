@@ -2,6 +2,13 @@
 
 Newest first. Every run appends: Done / Waiting for the owner / Could not do / Next run.
 
+## 2026-12-10 — Review of the owner's go-to-market and monetisation primer
+
+**Done:** Read the primer in full and set it against the research deck, `channels/PLAN.md` and the brand plan. Review in `research/primer-review-2026-12-10.md`: 13 takeaways with their impact, and 8 questions. Main findings: the plan holds (service-led, priced against the booth, partners central, web join avoids store fees and the Android gap); it needs a "versus a free shared album" position, one named beachhead, a post-event fit survey, and a re-timed calendar (SingStat shows Oct–Dec peaks and a September dip, against our September peak).
+**Waiting for the owner:** answers to the 8 questions; then the channel plan and kill criteria are updated.
+**Could not do:** Verify SingStat's monthly table directly; the primer's figures are used as cited there.
+**Next run:** Re-time `channels/PLAN.md`, add the free-album line to the pitch book, file the PDPA engineering requests, once the owner answers.
+
 ## 2026-12-09 (later) — Symbol marks for Roll Call, five rounds
 
 **Done:** The owner rejected the lettered marks as low-effort. Five rounds of symbol marks drawn as one-colour vectors, rendered on cream and black at 220, 64 and 24 px and beside the wordmark, rated 0–10 each round (`studio/marketing/brand/rollcall/logos/`, with the round sheets). Finalists: film speech bubble (9), peeking crowd (9), strip of film whose frames are people (9), smiling reel (8.5), tick in a film frame (8). Dropped with reasons: hand with lens, roll with leader, every RC monogram, round table, tally strips, audience under a screen. Canvas board 07 added; guide section 4 updated.
